@@ -1,4 +1,5 @@
 ---
+import Action from '../../components/Action.astro';
 import Photo from '../../components/Photo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
@@ -20,36 +21,37 @@ const isFeaturedOpen = featured.data.status === 'published';
 const notActual = '자료 사진이며, 이야기 속 수달이 아닙니다.';
 ---
 
-<BaseLayout
+<BaseLayout subpage
   title="동물 이야기"
   menu="stories"
   description="동물에게 일어난 일과 그 곁에서 돕는 사람들의 이야기를 소개합니다."
 >
-  <section class="page-top">
-    <div class="wrap">
-      <h1>동물 이야기</h1>
-      <p>
-        동물에게 일어난 일과 그 곁에서 돕는 사람들을 소개합니다.{noneOpen && ` 지금은 ${countWord(stories.length)} 편 모두 공개를 준비하고 있습니다.`}
-      </p>
-
+  <section class="journal-cover">
+    <div class="sub-wrap">
+      <div class="journal-cover__heading">
+        <h1>동물 이야기</h1>
+        <p>
+          동물에게 일어난 일과 그 곁에서 돕는 사람들을 소개합니다.{noneOpen && ` 지금은 ${countWord(stories.length)} 편 모두 공개를 준비하고 있습니다.`}
+        </p>
+      </div>
       <h2 class="featured-title">대표 이야기</h2>
       <article class="featured-story">
-        <div>
+        <figure>
           <Photo
             photo={photoOf(content, featured.data.photo)}
-            sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
+            sizes="(min-width: 1600px) 900px, (min-width: 900px) 57vw, calc(100vw - 40px)"
             priority
           />
-          <p class="small muted featured-story__caption">{notActual}</p>
-        </div>
-        <div>
+          <figcaption class="featured-story__caption">{notActual}</figcaption>
+        </figure>
+        <div class="featured-story__text">
           <p class="meta">{featured.data.topic}</p>
           <h3>{featured.data.title}</h3>
           <p>{featured.data.teaser}</p>
-          {!isFeaturedOpen && <p class="badge story-status">공개 준비 중</p>}
+          {!isFeaturedOpen && <p class="story-status">공개 준비 중</p>}
           {featured.data.status !== 'planned' && (
             <p class="featured-story__more">
-              <a class="btn" href={link(`stories/${featured.id}/`)}>{isFeaturedOpen ? '이야기 읽기' : '원고 미리 보기'}</a>
+              <Action variant="text" href={link(`stories/${featured.id}/`)}>{isFeaturedOpen ? '이야기 읽기' : '원고 미리 보기'}</Action>
             </p>
           )}
         </div>
@@ -57,8 +59,8 @@ const notActual = '자료 사진이며, 이야기 속 수달이 아닙니다.';
     </div>
   </section>
 
-  <section class="section stories">
-    <div class="wrap">
+  <section class="sub-wrap stories">
+    <div class="stories__index">
       <h2>주제별 이야기</h2>
       <div class="chips" role="group" aria-label="이야기 주제">
         {['전체', ...topics].map((topic, index) => (
@@ -68,18 +70,20 @@ const notActual = '자료 사진이며, 이야기 속 수달이 아닙니다.';
       <p class="stories__count" role="status">
         <strong id="count">{others}편</strong> <span id="condition" class="muted">전체 주제 (대표 이야기 제외)</span>
       </p>
+    </div>
+    <div class="stories__entries">
       <ul class="stories__list">
         {stories.map(({ id, data }) => (
           <li class="story-item" data-story={data.topic} data-featured={data.featured ? '' : undefined} hidden={data.featured}>
             <Photo
               photo={photoOf(content, data.photo)}
-              sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 600px) 46vw, 40vw"
+              sizes="(min-width: 1024px) 32vw, (min-width: 600px) 45vw, calc(100vw - 40px)"
             />
             <div>
               <p class="meta">{data.topic}</p>
               <h3>{data.status === 'planned' ? data.title : <a href={link(`stories/${id}/`)}>{data.title}</a>}</h3>
               <p>{data.teaser}</p>
-              {data.status !== 'published' && <p class="badge story-status">공개 준비 중</p>}
+              {data.status !== 'published' && <p class="story-status">공개 준비 중</p>}
             </div>
           </li>
         ))}

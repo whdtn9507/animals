@@ -2,13 +2,12 @@
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import Icon from '../../components/Icon.astro';
+import Action from '../../components/Action.astro';
 import Photo from '../../components/Photo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
 import '../../styles/story-detail.scss';
 import { loadContent, photoOf, pick } from '../../lib/content';
-import { careerIcon } from '../../lib/icons';
 import { koreanDate, link } from '../../lib/text';
 
 export const getStaticPaths = (async () => {
@@ -27,15 +26,15 @@ const animals = data.animals.map((ref) => pick(content.animals, ref.id));
 const careers = data.careers.map((ref) => pick(content.careers, ref.id));
 ---
 
-<BaseLayout title={data.title} menu="stories" description={data.summary} noindex={data.status === 'draft'}>
+<BaseLayout subpage title={data.title} menu="stories" description={data.summary} noindex={data.status === 'draft'}>
   <Breadcrumb
     slot="before-main"
     parents={[{ name: '이야기', path: 'stories/' }]}
     current={data.shortTitle ?? data.title}
   />
 
-  <section class="page-top">
-    <div class="wrap story-title">
+  <header class="sub-hero">
+    <div class="sub-wrap story-title">
       <p class="meta">{data.topic}</p>
       <h1>{data.title}</h1>
       <p class="lead">{data.summary}</p>
@@ -52,16 +51,16 @@ const careers = data.careers.map((ref) => pick(content.careers, ref.id));
         <div><dt>자료 확인일</dt><dd><time datetime={data.reviewedAt}>{koreanDate(data.reviewedAt)}</time></dd></div>
       </dl>
     </div>
-  </section>
+  </header>
 
-  <div class="wrap story">
+  <figure class="sub-wrap story-cover">
+    <Photo photo={photo} sizes="(min-width: 1400px) 1260px, 100vw" priority />
+    <figcaption class="small muted">{data.photoCaption}</figcaption>
+  </figure>
+
+  <div class="sub-wrap story">
     <article class="story__main" aria-label="이야기 본문">
-      <figure>
-        <Photo photo={photo} sizes="(min-width: 800px) 720px, calc(100vw - 40px)" priority />
-        <figcaption class="small muted">{data.photoCaption}</figcaption>
-      </figure>
-
-      <section class="box key-points" aria-labelledby="key-points">
+      <section class="key-points" aria-labelledby="key-points">
         <h2 id="key-points">핵심 요약</h2>
         <ul class="bullets">{data.keyPoints.map((point) => <li>{point}</li>)}</ul>
         {data.status === 'draft' && (
@@ -89,7 +88,6 @@ const careers = data.careers.map((ref) => pick(content.careers, ref.id));
           const hasDetail = career.data.status === 'published';
           return (
             <li>
-              <Icon name={careerIcon(career.id)} class="story__related-icon" />
               <div>
                 <p class="meta">직업</p>
                 <h3>
@@ -114,7 +112,7 @@ const careers = data.careers.map((ref) => pick(content.careers, ref.id));
       <p class="small muted credit">
         {photo.data.author}, <a href={photo.data.sourceUrl} lang="en">{photo.data.title}</a>, <a href={photo.data.licenseUrl}>{photo.data.license}</a>. {photo.data.changes}
       </p>
-      <a class="btn" href={link('stories/')}>이야기 목록으로 돌아가기</a>
+      <Action variant="secondary" href={link('stories/')}>이야기 목록으로 돌아가기</Action>
     </section>
   </div>
 </BaseLayout>

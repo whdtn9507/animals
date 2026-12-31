@@ -26,7 +26,7 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['korean', 'latin'],
       fallbacks: ['serif'],
-      options: { experimental: { glyphs: ['야생을가까이동물도감수달야생을돌보는일사육사를꿈꾸던마음에서' + usedGlyphs.slice(0, 95) + '이야기구조된두마리가만나기까지'] } },
+      options: { experimental: { glyphs: ['야생을가까이동물도감수달야생을돌보는일사육사를꿈꾸던마음에서' + usedGlyphs.slice(0, 95) + '이야기구조된두마리가만나기까지동물찾아보기곁에서일하는다섯가지방법사육사관련자격증시작했습니다'] } },
     },
 
     {

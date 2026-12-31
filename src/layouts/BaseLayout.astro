@@ -1,6 +1,7 @@
 ---
 import '../styles/global.scss';
 import '../styles/_actions.scss';
+import '../styles/subpage-shell.scss';
 import type { CollectionEntry } from 'astro:content';
 import { Font, getImage } from 'astro:assets';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -15,11 +16,12 @@ interface Props {
   scale?: 'brand' | 'info';
   noindex?: boolean;
   editorial?: boolean;
+  subpage?: boolean;
   /** 주소를 공유할 때 보이는 사진. 없으면 홈의 첫 사진을 씁니다. */
   photo?: CollectionEntry<'photos'>;
 }
 
-const { title, description, menu, scale = 'info', noindex = false, editorial = false, photo } = Astro.props;
+const { title, description, menu, scale = 'info', noindex = false, subpage = false, editorial = subpage, photo } = Astro.props;
 const fullTitle = title ? `${title} | ANIMALS` : 'ANIMALS | 우리가 몰랐던 동물의 세계';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
@@ -60,7 +62,7 @@ const shareImage = await getImage({
       </style>
     </noscript>
   </head>
-  <body class:list={[`is-${scale}`, editorial && 'is-editorial']} id={editorial ? 'top' : undefined}>
+  <body class:list={[`is-${scale}`, editorial && 'is-editorial', subpage && 'is-editorial-subpage']} id={editorial ? 'top' : undefined}>
     <a class="skip-link" href="#main">본문 바로가기</a>
     <SiteHeader current={menu} />
     <slot name="before-main" />

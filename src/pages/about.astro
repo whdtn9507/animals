@@ -1,4 +1,5 @@
 ---
+import Action from '../components/Action.astro';
 import Photo from '../components/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
@@ -22,44 +23,50 @@ const criteria = [
 ];
 ---
 
-<BaseLayout
+<BaseLayout subpage
   title="소개"
   menu="about"
   description="ANIMALS는 동물과 동물을 돌보는 직업을 소개하는 개인 포트폴리오 프로젝트입니다."
 >
-  <section class="page-top">
-    <div class="wrap">
-      <h1>사육사를 꿈꾸던 마음에서 시작했습니다</h1>
-      <p>
-        ANIMALS는 동물과 동물을 돌보는 직업을 소개하는 <strong>개인 포트폴리오 프로젝트</strong>입니다. 동물원이나
-        공공기관이 운영하는 사이트가 아닙니다.
-      </p>
+  <header class="sub-hero about-cover">
+    <div class="sub-wrap">
+      <div class="about-cover__intro">
+        <h1>사육사를 꿈꾸던 마음에서 시작했습니다</h1>
+        <p>
+          ANIMALS는 동물과 동물을 돌보는 직업을 소개하는 <strong>개인 포트폴리오 프로젝트</strong>입니다. 동물원이나
+          공공기관이 운영하는 사이트가 아닙니다.
+        </p>
 
-      <div class="background">
+      </div>
+      <figure class="about-cover__photo">
         <Photo
           photo={pick(photos, 'otter-adult-and-young')}
-          sizes="(min-width: 1280px) 486px, (min-width: 1024px) 39vw, calc(100vw - 40px)"
+          sizes="(min-width: 1280px) 840px, (min-width: 850px) 53vw, calc(100vw - 40px)"
           priority
         />
-        <div>
-          <h2>제작 배경</h2>
-          <p>
-            동물을 오래 좋아했고, 한때 사육사를 꿈꿨습니다. 지금은 웹 퍼블리셔로서 그 관심을 웹사이트로 옮기고
-            있습니다.
-          </p>
-          <h2>만든 이유</h2>
-          <p>처음에는 전국의 동물원을 쉽게 찾고, 어떤 동물이 있는지 알려 주는 사이트를 만들려고 했습니다.</p>
-          <p>
-            하지만 정보를 모으기가 어려웠습니다. 만드는 동안 동물 관련 자격증과 우리나라 천연기념물도 궁금해졌습니다.
-            그래서 동물을 알아보고, 함께 사는 방법과 돌보는 직업까지 살펴보는 지금의 방향으로 바꿨습니다.
-          </p>
-        </div>
-      </div>
+      </figure>
+    </div>
+  </header>
+
+  <section class="about-origins sub-wrap" aria-labelledby="about-origins-title">
+    <h2 id="about-origins-title">관심에서 프로젝트로</h2>
+    <div class="about-origins__text">
+      <h3>제작 배경</h3>
+      <p>
+        동물을 오래 좋아했고, 한때 사육사를 꿈꿨습니다. 지금은 웹 퍼블리셔로서 그 관심을 웹사이트로 옮기고
+        있습니다.
+      </p>
+      <h3>만든 이유</h3>
+      <p>처음에는 전국의 동물원을 쉽게 찾고, 어떤 동물이 있는지 알려 주는 사이트를 만들려고 했습니다.</p>
+      <p>
+        하지만 정보를 모으기가 어려웠습니다. 만드는 동안 동물 관련 자격증과 우리나라 천연기념물도 궁금해졌습니다.
+        그래서 동물을 알아보고, 함께 사는 방법과 돌보는 직업까지 살펴보는 지금의 방향으로 바꿨습니다.
+      </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap goals">
+  <section class="about-goals">
+    <div class="sub-wrap goals">
       <div>
         <h2>목표</h2>
         <ul class="bullets">
@@ -77,42 +84,44 @@ const criteria = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
+  <section class="about-standards" aria-labelledby="criteria">
+    <div class="sub-wrap about-standards__layout">
       <h2 id="criteria">정보와 사진의 기준</h2>
-      <table class="spec criteria" aria-labelledby="criteria">
-        <tbody>
-          {criteria.map(({ label, text }) => <tr><th scope="row">{label}</th><td>{text}</td></tr>)}
-        </tbody>
-      </table>
+      <div>
+        <table class="spec criteria" aria-labelledby="criteria">
+          <tbody>
+            {criteria.map(({ label, text }) => <tr><th scope="row">{label}</th><td>{text}</td></tr>)}
+          </tbody>
+        </table>
 
-      <h3 id="photo-credits" class="credits-title">사진 출처</h3>
-      {credits.map(({ license, licenseUrl, changes, items }) => (
-        <div class="small credits">
-          <p class="muted">
-            아래 사진은 <a href={licenseUrl}>{license}</a> 조건으로 이용합니다. {changes}
-          </p>
-          <ul aria-labelledby="photo-credits">
-            {items.map(({ data }) => (
-              <li>
-                {data.alt}
-                <span class="muted">{data.author}, <a href={data.sourceUrl} lang="en">{data.title}</a></span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+        <h3 id="photo-credits" class="credits-title">사진 출처</h3>
+        {credits.map(({ license, licenseUrl, changes, items }) => (
+          <div class="small credits">
+            <p class="muted">
+              아래 사진은 <a href={licenseUrl}>{license}</a> 조건으로 이용합니다. {changes}
+            </p>
+            <ul aria-labelledby="photo-credits">
+              {items.map(({ data }) => (
+                <li>
+                  {data.alt}
+                  <span class="muted">{data.author}, <a href={data.sourceUrl} lang="en">{data.title}</a></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section id="feedback" class="band">
-    <div class="wrap">
+  <section id="feedback" class="about-feedback">
+    <div class="sub-wrap">
       <h2>틀린 내용이나 더 알고 싶은 동물이 있나요?</h2>
       <p>
         이메일로 알려 주세요. 버튼을 누르면 사용하는 메일 프로그램이 열립니다. 이 사이트에는 의견이나 개인정보가
         저장되지 않습니다.
       </p>
-      <a class="btn" href={mailLink}>이메일로 의견 보내기</a>
+      <Action variant="secondary" href={mailLink}>이메일로 의견 보내기</Action>
       <p class="small feedback-address">
         메일 프로그램이 열리지 않으면 이 주소로 보내 주세요. <strong>{EMAIL}</strong>
       </p>

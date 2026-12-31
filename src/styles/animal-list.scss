@@ -1,144 +1,168 @@
 @use 'media' as *;
 
-.search-form--large {
-  max-width: var(--read);
-  margin-top: 20px;
+.field-intro__layout {
+  display: grid;
+  align-items: end;
+  gap: 16px clamp(24px, 5vw, 72px);
 
-  .search-form__row {
-    flex-wrap: nowrap;
+  p {
+    max-width: 36ch;
+    font-size: 1.0625rem;
   }
 
-  input {
-    min-height: 52px;
-    border: 2px solid var(--forest);
+  @media (min-width: 900px) {
+    grid-template-columns: 2fr 1fr;
   }
-
-  .action {
-    min-height: 52px;
-    padding: 8px 20px;
-  }
-
 }
 
-.filter {
-  margin-top: 28px;
+.field-layout {
+  display: grid;
+  gap: 32px clamp(24px, 5vw, 72px);
+  padding-block: var(--sub-section);
 
-  h2 {
-    font-size: var(--fs-h3);
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  }
+}
+
+.field-index {
+  min-width: 0;
+  align-self: start;
+
+  .search-form input {
+    border-radius: 0;
+    background: var(--cream);
+  }
+
+  .filter {
+    margin-top: 26px;
+
+    h2 {
+      font-size: 1.125rem;
+    }
   }
 
   .categories {
-    gap: 8px;
-    margin-top: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 8px;
+    gap: 0 12px;
 
-    @include from-1024 {
-      grid-template-columns: repeat(auto-fit, minmax(max(9rem, calc((100% - 41px) / 6)), 1fr));
+    @media (min-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   .category {
-    min-height: 100px;
-    padding: 10px 4px;
-    line-height: 1.6;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-content: start;
+    align-items: center;
+    gap: 8px;
+    min-height: 54px;
+    overflow-wrap: anywhere;
+    padding: 6px 8px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    text-align: start;
 
-    &__icon {
-      width: 1.875rem;
-      height: 1.875rem;
-      margin-bottom: 4px;
+    &[aria-pressed='true'] {
+      border-bottom-color: var(--forest);
     }
+  }
 
-    @include from-1024 {
-      flex-direction: row;
-      justify-content: flex-start;
-      gap: 12px;
-      min-height: 76px;
-      padding: 10px 12px;
-      text-align: left;
+  .category__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+  }
 
-      &__icon {
-        width: 2.25rem;
-        height: 2.25rem;
-        margin: 0;
-      }
-
-      &__name {
-        font-size: 1rem;
-      }
-    }
+  .category__name {
+    font-size: 0.9375rem;
   }
 }
 
 .results {
-  padding: var(--section) 0;
+  min-width: 0;
+
+  h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.7vw, 3.4rem);
+  }
 
   &__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 4px 24px;
-    min-height: 44px;
-    margin-top: 4px;
+    gap: 0 16px;
+    min-height: 48px;
+    padding-block: 4px;
+    border-bottom: 1px solid var(--ink);
   }
-
 
   &__message {
-    max-width: var(--read);
-    margin-top: 12px;
+    padding-block: 22px;
 
-    p {
-      margin: 6px 0 16px;
+    :is(p, ul) {
+      margin-block: 10px 14px;
     }
+  }
 
-    ul {
-      margin: -8px 0 16px;
-    }
+  [hidden] {
+    display: none;
   }
 }
 
-.card__more {
-  &::after {
-    position: absolute;
-    inset: 0;
-    border-radius: 8px;
-    content: '';
-  }
-
-  &:focus-visible {
-    outline: 0;
-    box-shadow: none;
-
-    &::after {
-      @include focus-ring;
-    }
-  }
-}
-
-.cards {
+.cards .card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px var(--gap);
+  gap: 14px clamp(18px, 3vw, 44px);
+  align-items: center;
+  padding-block: clamp(24px, 4vw, 46px);
+  border-bottom: 1px solid var(--line);
 
   @include from-600 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
   }
 
-  @include from-1024 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  &[hidden] {
+    display: none;
   }
 
-  &__more {
-    align-self: start;
+  &__photo {
+    aspect-ratio: 5 / 4;
+    border-radius: 0;
+  }
 
-    p {
-      margin-top: 6px;
-    }
+  .meta {
+    margin: 0;
+  }
 
-    // 동물이 한 종일 때만 남는 두 칸을 채웁니다.
-    @include from-1024 {
-      &--wide {
-        grid-column: span 2;
-      }
-    }
+  h3 {
+    margin-block: 4px;
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 5.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+  }
+
+  .card__summary {
+    margin-top: 12px;
+  }
+
+  .action {
+    margin-top: 8px;
+  }
+}
+
+.cards__more {
+  padding-block: 24px;
+  color: var(--moss);
+
+  h3 {
+    color: var(--ink);
+  }
+
+  p {
+    max-width: 60ch;
+    margin-top: 6px;
   }
 }

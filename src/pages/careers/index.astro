@@ -1,11 +1,10 @@
 ---
-import Icon from '../../components/Icon.astro';
+import Action from '../../components/Action.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
 import '../../styles/career-list.scss';
 import { CAREER_GROUPS, CAREER_GROUP_TEXT } from '../../lib/categories';
 import { loadContent, pick } from '../../lib/content';
-import { careerIcon } from '../../lib/icons';
 import { countWord, factText, link } from '../../lib/text';
 
 const { careers, certificates } = await loadContent();
@@ -25,67 +24,71 @@ function requirementOf({ data }: (typeof careers)[number]) {
 }
 ---
 
-<BaseLayout
+<BaseLayout subpage
   title="동물 곁에서 일하는 직업"
   menu="careers"
   description="동물을 돌보고, 치료하고, 연구하는 직업의 하는 일과 관련 분야를 살펴봅니다."
 >
-  <section class="page-top">
-    <div class="wrap">
-      <h1>동물 곁에서 일하는 {countWord(careers.length)} 가지 방법</h1>
-      <p>하는 일부터 준비 과정까지, 궁금한 직업을 살펴보세요.</p>
-
-      <div class="career-groups">
-        {groups.map(({ name, items }, index) => (
-          <section class="career-group" aria-labelledby={`group-${index + 1}`}>
-            <div>
-              <h2 id={`group-${index + 1}`}>{name}</h2>
-              <p>{CAREER_GROUP_TEXT[name]}</p>
-            </div>
-            <ul class="career-group__list">
-              {items.map((career) => {
-                const { data, id } = career;
-                const isOpen = data.status === 'published';
-                const requirement = requirementOf(career);
-                return (
-                  <li id={id} class:list={['career', isOpen && 'card']}>
-                    <Icon name={careerIcon(id)} class="career__icon" />
-                    <div class="career__text">
-                      <h3>{isOpen ? <a href={link(`careers/${id}/`)}>{data.name}</a> : data.name}</h3>
-                      <p>{data.summary}</p>
-                      <dl>
-                        <div><dt class="definition">관련 분야</dt><dd>{data.field}</dd></div>
-                        <div>
-                          <dt class="definition">{data.requirement.label}</dt>
-                          <dd>
-                            {requirement.certificate && (
-                              <a href={link(`certificates/#${requirement.certificate.id}`)}>{requirement.certificate.data.name}</a>
-                            )}{requirement.text}
-                          </dd>
-                        </div>
-                      </dl>
-                      {isOpen
-                        ? <span class="card__more" aria-hidden="true">자세히 보기</span>
-                        : <p class="badge career__status">자세한 내용 준비 중</p>}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
+  <header class="sub-hero career-masthead">
+    <div class="sub-wrap career-intro">
+      <div>
+        <h1>동물 곁에서 일하는 {countWord(careers.length)} 가지 방법</h1>
+        <p>하는 일부터 준비 과정까지, 궁금한 직업을 살펴보세요.</p>
       </div>
-    </div>
-  </section>
 
-  <section class="band">
-    <div class="wrap">
+      <nav class="chapter-links" aria-label="직업 분류">
+        {groups.map(({ name }, index) => <a href={`#group-${index + 1}`}>{name}</a>)}
+      </nav>
+    </div>
+  </header>
+  <div class="sub-wrap">
+    <div class="career-groups">
+      {groups.map(({ name, items }, index) => (
+        <section class="career-group" aria-labelledby={`group-${index + 1}`}>
+          <div>
+            <h2 id={`group-${index + 1}`}>{name}</h2>
+            <p>{CAREER_GROUP_TEXT[name]}</p>
+          </div>
+          <ul class="career-group__list">
+            {items.map((career) => {
+              const { data, id } = career;
+              const isOpen = data.status === 'published';
+              const requirement = requirementOf(career);
+              return (
+                <li id={id} class="career">
+                  <div class="career__text">
+                    <h3>{isOpen ? <a href={link(`careers/${id}/`)}>{data.name}</a> : data.name}</h3>
+                    <p>{data.summary}</p>
+                  </div>
+                  <dl class="career__meta">
+                    <div><dt class="definition">관련 분야</dt><dd>{data.field}</dd></div>
+                    <div>
+                      <dt class="definition">{data.requirement.label}</dt>
+                      <dd>
+                        {requirement.certificate && (
+                          <a href={link(`certificates/#${requirement.certificate.id}`)}>{requirement.certificate.data.name}</a>
+                        )}{requirement.text}
+                      </dd>
+                    </div>
+                  </dl>
+                  {!isOpen && <p class="career__status">자세한 내용 준비 중</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <section class="career-next">
+    <div class="sub-wrap">
       <h2>자격증이 꼭 필요할까요?</h2>
       <p>
         직업마다 다릅니다. 수의사는 면허가 필요하지만, 사육사의 채용 조건은 기관마다 다릅니다. 국가자격과
         민간자격의 차이부터 확인해 보세요.
       </p>
-      <a class="btn" href={link('certificates/')}>자격증 {certificates.length}가지 보기</a>
+      <Action variant="secondary" href={link('certificates/')}>자격증 {certificates.length}가지 보기</Action>
     </div>
   </section>
 </BaseLayout>

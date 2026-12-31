@@ -1,0 +1,143 @@
+@use 'media' as *;
+
+.is-editorial-subpage {
+  --paper: #f3efe4;
+  --cream: #f7f4e9;
+  --field: #172019;
+  --night: #101712;
+  --ink: #20271e;
+  --moss: #52594b;
+  --forest: #273623;
+  --forest-hover: #495b35;
+  --line: #b8b7a6;
+  --control: #656b5a;
+  --tint: #e5e8d7;
+  --signal: #d8e894;
+  --sub-gutter: clamp(20px, 5.1vw, 90px);
+  --sub-section: clamp(3.25rem, 6.5vw, 7rem);
+
+  background: var(--paper);
+  color: var(--ink);
+
+  main:focus {
+    display: block;
+  }
+
+  :is(.site-header, .site-footer, .breadcrumb) {
+    background: var(--night);
+    color: var(--cream);
+
+    :is(a, button):focus-visible {
+      @include focus-ring(var(--night));
+    }
+  }
+
+  .site-header {
+    border-color: #717868;
+
+    :is(a, button) {
+      color: var(--cream);
+    }
+
+    .logo {
+      font-size: clamp(1.15rem, 2.3vw, 1.75rem);
+      letter-spacing: -0.035em;
+    }
+  }
+
+  :is(.site-header__bar, .site-header__menu, .site-footer .wrap, .sub-wrap) {
+    width: min(100%, 1680px);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: var(--sub-gutter);
+  }
+
+  .site-header__bar {
+    position: relative;
+    min-height: 66px;
+  }
+
+  .site-header__menu:not([hidden]) {
+    padding-block: 8px 16px;
+    border-top: 1px solid #717868;
+
+    a {
+      width: 100%;
+      border-bottom: 1px solid #717868;
+    }
+  }
+
+  @include from-768 {
+    .site-header__bar {
+      min-height: 72px;
+    }
+
+    .site-header__nav {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: clamp(20px, 4vw, 60px);
+    }
+  }
+
+  .breadcrumb {
+    width: 100%;
+    max-width: none;
+    padding: 0 max(var(--sub-gutter), calc((100% - 1680px) / 2 + var(--sub-gutter)));
+
+    a {
+      color: var(--cream);
+    }
+  }
+
+  .site-footer .text-link {
+    color: var(--signal);
+  }
+
+  .sub-hero {
+    padding-block: clamp(2.5rem, 6vw, 6.5rem);
+    background: var(--night);
+    color: var(--cream);
+
+    h1 {
+      max-width: 18ch;
+      font-family: var(--font-editorial), var(--font-sans);
+      font-size: clamp(2.5rem, 1.5rem + 5vw, 6.75rem);
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.05em;
+    }
+
+    .chapter-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 24px;
+      margin-top: 20px;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        color: var(--signal);
+      }
+    }
+  }
+
+  :is(.sub-hero, .journal-cover) :is(a, button):focus-visible {
+    @include focus-ring(var(--night));
+  }
+
+  .spec {
+    border: 0;
+    border-top: 1px solid var(--ink);
+    border-radius: 0;
+    border-collapse: collapse;
+
+    :is(th, td) {
+      padding: 10px 6px;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+    }
+  }
+}

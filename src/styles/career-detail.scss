@@ -1,70 +1,60 @@
 @use 'media' as *;
 
-.job-title {
+.job-intro {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px 16px;
-  align-items: center;
+  align-items: end;
+  gap: 18px clamp(32px, 8vw, 112px);
 
-  &__icon {
-    width: 3.5rem;
-    height: 3.5rem;
-    padding: 0.75rem;
-    border-radius: 8px;
-    background: var(--tint);
-    color: var(--forest);
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.job-title {
+  &__group {
+    color: var(--signal);
+    font-weight: 700;
+  }
+
+  h1 {
+    margin-block: 6px 18px;
   }
 
   .lead {
-    grid-column: 1 / -1;
-    margin-top: 8px;
+    max-width: 45ch;
   }
 }
 
 .job-summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px 24px;
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: 8px;
-  background: var(--tint);
+  border-block-start: 1px solid #717868;
 
   > div {
     display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: minmax(4rem, 1fr) minmax(0, 3fr);
+    gap: 10px;
+    padding-block: 10px;
+    border-bottom: 1px solid #717868;
   }
 
-  @include from-600 {
-    padding: 20px 24px;
-  }
-
-  @include from-1024 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    > div {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
+  dt {
+    color: var(--signal);
+    font-weight: 700;
   }
 }
 
 .job-detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0 var(--gap);
-  padding-top: clamp(1.25rem, 0.6rem + 2.4vw, 2.5rem);
-  padding-bottom: var(--section);
+  gap: 24px clamp(22px, 6vw, 82px);
+  padding-block: var(--sub-section);
 
   @include from-1024 {
-    grid-template-columns: columns(3) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
   }
 }
 
-/* ---------- 목차: 휴대폰에서는 접어 두고, PC에서는 따라옵니다 ---------- */
 .toc {
-  margin-bottom: var(--section);
+  min-width: 0;
+  align-self: start;
 
   &__title {
     display: none;
@@ -78,23 +68,14 @@
     gap: 12px;
     width: 100%;
     min-height: 52px;
-    padding: 8px 16px;
-    border: 1px solid #7c897f;
-    border-radius: 8px;
-    background: #fff;
+    padding: 6px 0;
+    border: 0;
+    border-block: 1px solid var(--ink);
+    background: transparent;
     color: var(--forest);
     font-weight: 700;
-    line-height: 1.5;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
-
-    &:hover {
-      background: #f1f4ef;
-    }
-  }
-
-  &__list {
-    padding: 4px 16px 8px;
   }
 
   &__button[aria-expanded='false'] + &__list {
@@ -104,183 +85,146 @@
   a {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 45px;
+    border-bottom: 1px solid var(--line);
   }
 
-  // 스크립트를 쓸 수 없으면 목차를 펼쳐 둡니다.
   @media (scripting: none) {
     &__title,
     &__button[aria-expanded='false'] + &__list {
       display: block;
     }
 
-    &__button {
-      display: none;
-    }
+    &__button { display: none; }
   }
 
   @include from-1024 {
     position: sticky;
     top: 24px;
-    align-self: start;
-    margin-bottom: 0;
 
     &__title,
     &__button[aria-expanded] + &__list {
       display: block;
     }
 
-    &__button {
-      display: none;
-    }
+    &__button { display: none; }
+  }
 
-    &__list {
-      margin-top: 4px;
-      padding: 0;
-    }
+  @media (max-height: 530px) {
+    position: static;
   }
 }
 
-/* ---------- 본문 ---------- */
 .job-body {
   min-width: 0;
 
   section + section {
-    margin-top: var(--section);
+    margin-top: clamp(32px, 5vw, 75px);
+    padding-top: clamp(16px, 3vw, 32px);
+    border-top: 1px solid var(--line);
   }
 
-  h2 + * {
-    margin-top: 12px;
+  h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 3.5rem);
+    line-height: 1.2;
+  }
 
-    @include from-1024 {
-      margin-top: 16px;
-    }
+  h2 + *,
+  .spaced,
+  .note {
+    margin-top: 14px;
   }
 
   h3 {
-    margin-top: 28px;
+    margin-top: 24px;
   }
 
   h3 + * {
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
   .read {
-    max-width: var(--read);
+    max-width: 63ch;
   }
 
-  .spaced {
-    margin-top: 12px;
-  }
-
-  .note {
-    margin-top: 10px;
-  }
-
-  &__more {
-    margin-top: 8px;
-  }
-
+  &__more,
   &__back {
-    margin-top: 28px;
+    margin-top: 18px;
   }
 }
 
 .duties {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px 32px;
+  border-top: 1px solid var(--ink);
 
-  b {
-    display: block;
-  }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px 18px;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
 
-  @include from-600 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @include from-600 {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    }
   }
 }
 
 .timeline {
-  display: grid;
+  max-width: 56rem;
   margin-top: 12px;
+  padding: 4px clamp(14px, 3vw, 32px);
+  background: var(--tint);
 
   li {
     display: grid;
-    grid-template-columns: 3.75rem minmax(0, 1fr);
-    gap: 12px;
-    padding: 5px 0;
+    grid-template-columns: minmax(3rem, 5em) minmax(0, 1fr);
+    gap: 8px 16px;
+    padding-block: 9px;
+  }
+
+  li + li {
+    border-top: 1px solid var(--line);
   }
 
   time {
-    color: var(--forest);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-  }
-
-  // 시간 순서대로 위에서 아래로 읽도록 세로로 먼저 채웁니다.
-  @include from-1024 {
-    grid-template-rows: repeat(var(--rows), auto);
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-    column-gap: 32px;
   }
 }
 
 .job-highlight {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px 24px;
-  margin-top: 28px;
+  align-items: center;
+  gap: 14px clamp(20px, 4vw, 56px);
+  margin-top: clamp(24px, 5vw, 60px);
+
+  @include from-768 {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+  }
 
   img {
-    aspect-ratio: 16 / 10;
-    border-radius: 8px;
+    aspect-ratio: 5 / 3;
     object-position: var(--focus);
   }
 
-  h3 {
-    margin-top: 0;
-  }
+  h3 { margin-top: 0; }
 
-  h3 + p {
-    margin-top: 6px;
-  }
-
-  &__caption {
-    margin-top: 8px;
-  }
-
-  @include from-600 {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: center;
-  }
-}
-
-.job-animals {
-  display: grid;
-  gap: 24px;
+  &__caption { margin-top: 8px; }
 }
 
 .job-animal {
   display: grid;
   grid-template-columns: minmax(6rem, 2fr) minmax(0, 3fr);
-  gap: 16px;
   align-items: center;
-  max-width: 30rem;
+  gap: 16px;
+  max-width: 34rem;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
 
   img {
     aspect-ratio: 4 / 3;
-    border-radius: 8px;
     object-position: var(--focus);
   }
 
-  h3 {
-    margin-top: 0;
-  }
-}
-
-@media (forced-colors: active) {
-  .job-summary {
-    border: 1px solid CanvasText;
-  }
+  h3 { margin: 0; }
 }
