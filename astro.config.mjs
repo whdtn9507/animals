@@ -1,4 +1,13 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
+
+// src에 적힌 글자를 모두 모읍니다. 빈칸, 영문, 숫자, 문장 부호는 항상 넣습니다.
+const src = new URL('./src/', import.meta.url);
+const texts = readdirSync(src, { recursive: true })
+  .filter((file) => /\.(astro|ts|json|md|scss)$/.test(file))
+  .map((file) => readFileSync(new URL(file.replaceAll('\\', '/'), src), 'utf8'));
+const ascii = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i));
+const usedGlyphs = [...new Set([...ascii, ...texts.join('')])].filter((char) => char >= ' ').sort().join('');
 
 // GitHub Pages에서는 주소 뒤에 저장소 이름이 붙습니다. 저장소 이름을 바꾸면 base도 함께 바꿉니다.
 export default defineConfig({
@@ -17,6 +26,9 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['korean', 'latin'],
       fallbacks: ['sans-serif'],
+      // 쓰는 글자만 담아 파일 하나로 받습니다. 방문자가 입력한 다른 한글은 기기의 글꼴로 보입니다.
+      // 개발용 화면을 연 채 새 글자를 추가했다면 다시 실행해야 글꼴에 들어갑니다.
+      options: { experimental: { glyphs: [usedGlyphs] } },
     },
     {
       // 사이트 이름에만 쓰므로 필요한 글자만 내려받습니다.
