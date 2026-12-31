@@ -37,7 +37,7 @@ const notActual = '자료 사진이며, 이야기 속 수달이 아닙니다.';
         <div>
           <Photo
             photo={photoOf(content, featured.data.photo)}
-            sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, 100vw"
+            sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
             priority
           />
           <p class="small muted featured-story__caption">{notActual}</p>

@@ -55,3 +55,32 @@
 .feedback-address {
   margin-top: 12px;
 }
+
+.credits-title {
+  margin-top: 28px;
+}
+
+.credits {
+  max-width: 60rem;
+  margin-top: 6px;
+
+  ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px var(--gap);
+    margin-top: 12px;
+
+    @include from-600 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  span {
+    display: block;
+  }
+
+  a {
+    display: inline-block;
+    padding: 3px 0;
+  }
+}

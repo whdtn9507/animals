@@ -81,6 +81,8 @@
       &::before {
         margin-right: 0.25em;
         content: '✓';
+        // 고른 상태는 버튼이 따로 알리므로 화면 낭독기는 표시를 읽지 않습니다.
+        content: '✓' / '';
       }
     }
   }

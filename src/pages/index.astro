@@ -81,7 +81,7 @@ const open = animalNames(content.animals.map((item) => item.data.name));
     <div class="wrap split split--7-5 featured">
       <Photo
         photo={photoOf(content, photos.gallery[0] ?? photos.main)}
-        sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, 100vw"
+        sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
         class="featured__photo"
       />
       <div>
@@ -111,7 +111,7 @@ const open = animalNames(content.animals.map((item) => item.data.name));
         <div>
           <Photo
             photo={photoOf(content, story.data.photo)}
-            sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, 100vw"
+            sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
             class="story-feature__photo"
           />
           <p class="small muted story-feature__caption">자료 사진이며, 이야기 속 {josa(name, '이', '가')} 아닙니다.</p>

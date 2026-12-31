@@ -57,7 +57,7 @@ const careers = data.careers.map((ref) => pick(content.careers, ref.id));
   <div class="wrap story">
     <article class="story__main" aria-label="이야기 본문">
       <figure>
-        <Photo photo={photo} sizes="(min-width: 800px) 720px, 100vw" priority />
+        <Photo photo={photo} sizes="(min-width: 800px) 720px, calc(100vw - 40px)" priority />
         <figcaption class="small muted">{data.photoCaption}</figcaption>
       </figure>
 

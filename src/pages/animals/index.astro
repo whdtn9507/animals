@@ -76,7 +76,7 @@ const open = animalNames(animals.map((animal) => animal.data.name));
             >
               <Photo
                 photo={photoOf(content, photos.main)}
-                sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 600px) 48vw, 100vw"
+                sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 600px) 48vw, calc(100vw - 40px)"
                 priority
                 class="card__photo"
               />

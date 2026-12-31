@@ -7,6 +7,11 @@ import { loadContent, pick } from '../lib/content';
 
 const { photos } = await loadContent();
 
+// 이용 조건이 같은 사진끼리 묶어 조건을 한 번만 적습니다.
+const credits = Object.values(
+  Object.groupBy(photos, ({ data }) => `${data.licenseUrl} ${data.changes}`),
+).map((items = []) => ({ items, ...items[0].data }));
+
 const EMAIL = 'whdtn9506@naver.com';
 const mailLink = `mailto:${EMAIL}?subject=${encodeURIComponent('ANIMALS 의견')}`;
 const criteria = [
@@ -33,7 +38,7 @@ const criteria = [
       <div class="background">
         <Photo
           photo={pick(photos, 'otter-adult-and-young')}
-          sizes="(min-width: 1280px) 486px, (min-width: 1024px) 39vw, 100vw"
+          sizes="(min-width: 1280px) 486px, (min-width: 1024px) 39vw, calc(100vw - 40px)"
           priority
         />
         <div>
@@ -80,6 +85,23 @@ const criteria = [
           {criteria.map(({ label, text }) => <tr><th scope="row">{label}</th><td>{text}</td></tr>)}
         </tbody>
       </table>
+
+      <h3 id="photo-credits" class="credits-title">사진 출처</h3>
+      {credits.map(({ license, licenseUrl, changes, items }) => (
+        <div class="small credits">
+          <p class="muted">
+            아래 사진은 <a href={licenseUrl}>{license}</a> 조건으로 이용합니다. {changes}
+          </p>
+          <ul aria-labelledby="photo-credits">
+            {items.map(({ data }) => (
+              <li>
+                {data.alt}
+                <span class="muted">{data.author}, <a href={data.sourceUrl} lang="en">{data.title}</a></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 

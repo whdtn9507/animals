@@ -51,4 +51,4 @@ Node.js 22.23.4 이상이 필요합니다.
 
 ## 사진
 
-`src/assets/animals/otter`의 사진은 CC BY 2.0으로 이용하며 크기를 줄이고 일부를 잘랐습니다. 촬영자는 Tomasz Baranowski, Peter Trimming, Charlie Marshall이고, 사진별 출처는 `src/content/photos`에 있습니다.
+`src/assets/animals/otter`의 사진은 CC BY 2.0으로 이용하며 크기를 줄이고 일부를 잘랐습니다. 촬영자는 Tomasz Baranowski, Peter Trimming, Charlie Marshall이고, 사진별 출처는 `src/content/photos`에 적고 소개 화면 아래쪽에 보여 줍니다.

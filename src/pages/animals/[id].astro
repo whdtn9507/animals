@@ -77,7 +77,7 @@ const sections = [
       <div class="profile__photo">
         <Photo
           photo={photoOf(content, photos.main)}
-          sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
+          sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, calc(100vw - 40px)"
           priority
           detailed
         />
@@ -147,7 +147,7 @@ const sections = [
               <div>
                 <Photo
                   photo={photoOf(content, behavior.photo)}
-                  sizes="(min-width: 1280px) 282px, (min-width: 1024px) 23vw, (min-width: 600px) 32vw, 100vw"
+                  sizes="(min-width: 1280px) 282px, (min-width: 1024px) 23vw, (min-width: 600px) 32vw, calc(100vw - 40px)"
                 />
                 <h3>{behavior.title}</h3>
                 <p>{behavior.text}</p>
@@ -164,7 +164,7 @@ const sections = [
           {photos.habitat && (
             <Photo
               photo={photoOf(content, photos.habitat)}
-              sizes="(min-width: 1280px) 894px, (min-width: 1024px) 72vw, 100vw"
+              sizes="(min-width: 1280px) 894px, (min-width: 1024px) 72vw, calc(100vw - 40px)"
               class="habitat__photo"
             />
           )}
