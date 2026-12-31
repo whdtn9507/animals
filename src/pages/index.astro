@@ -64,7 +64,7 @@ const open = animalNames(content.animals.map((item) => item.data.name));
             const count = content.animals.filter((entry) => entry.data.category === item).length;
             return (
               <li>
-                <a class="category" href={link(`animals/?category=${CATEGORY_KEYS[item]}`)}>
+                <a class:list={['category', { 'category--published': count > 0 }]} href={link(`animals/?category=${CATEGORY_KEYS[item]}`)}>
                   <Icon name={CATEGORY_KEYS[item]} class="category__icon" />
                   <span class="category__name">{item}</span>
                   <span class="small">{count > 0 ? `${count}종 공개` : '준비 중'}</span>
@@ -84,7 +84,7 @@ const open = animalNames(content.animals.map((item) => item.data.name));
         sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
         class="featured__photo"
       />
-      <div>
+      <div class="featured__body">
         <p class="small muted featured__label">대표 동물</p>
         <h2>{name}</h2>
         <dl class="featured__facts">
@@ -104,11 +104,11 @@ const open = animalNames(content.animals.map((item) => item.data.name));
     </div>
   </section>
 
-  <section class="section">
+  <section class="section story-section">
     <div class="wrap">
       <h2>동물 이야기</h2>
       <article class="story-feature">
-        <div>
+        <div class="story-feature__media">
           <Photo
             photo={photoOf(content, story.data.photo)}
             sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, calc(100vw - 40px)"
@@ -116,7 +116,7 @@ const open = animalNames(content.animals.map((item) => item.data.name));
           />
           <p class="small muted story-feature__caption">자료 사진이며, 이야기 속 {josa(name, '이', '가')} 아닙니다.</p>
         </div>
-        <div>
+        <div class="story-feature__body">
           <p class="meta">
             <span>{story.data.topic}</span>
             {!isPublished && <span class="badge">공개 준비 중</span>}
