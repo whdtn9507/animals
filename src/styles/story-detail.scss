@@ -60,12 +60,16 @@
     object-position: var(--focus);
 
     @include from-768 {
-      aspect-ratio: 16 / 8;
+      aspect-ratio: 16 / 10;
     }
   }
 
   figcaption {
-    margin-top: 8px;
+    max-width: 64ch;
+    margin-top: 10px;
+    padding-inline-start: 11px;
+    border-inline-start: 1px solid var(--control);
+    line-height: 1.6;
   }
 }
 
@@ -150,17 +154,17 @@
 }
 
 .prose {
-  max-width: 66ch;
+  max-width: 62ch;
   margin-top: 30px;
   font-size: clamp(1rem, 0.92rem + 0.3vw, 1.125rem);
   line-height: 1.85;
 
   h2 {
-    margin-block: 36px 10px;
+    margin-block: clamp(28px, 6vw, 52px) 12px;
     line-height: 1.3;
   }
 
   p + p {
-    margin-top: 16px;
+    margin-top: 18px;
   }
 }

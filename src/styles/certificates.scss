@@ -73,7 +73,28 @@
 }
 
 .certificate {
-  margin-top: 20px;
+  margin-top: clamp(21px, 3.5vw, 46px);
+
+  .spec {
+    :is(th, td) {
+      padding-block: 12px;
+      line-height: 1.62;
+    }
+
+    th {
+      width: clamp(4.5rem, 22%, 10rem);
+      padding-inline-end: 12px;
+      color: var(--forest);
+    }
+
+    td {
+      padding-inline-start: 10px;
+    }
+
+    tr:nth-child(even) {
+      background: rgb(247 244 233 / 0.7);
+    }
+  }
 
   h3 {
     margin-bottom: 6px;

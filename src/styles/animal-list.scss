@@ -1,10 +1,7 @@
 @use 'media' as *;
 
 .field-intro {
-  display: grid;
-  align-items: end;
-  gap: 16px clamp(24px, 5vw, 72px);
-  padding-block: clamp(18px, 3vw, 34px);
+  padding-block: clamp(18px, 3vw, 34px) 12px;
 
   h1 {
     font-size: clamp(1.7rem, 1.35rem + 1.4vw, 2.7rem);
@@ -13,6 +10,29 @@
   p {
     margin-top: 6px;
     color: var(--moss);
+  }
+}
+
+.field-layout {
+  display: grid;
+  gap: 22px clamp(24px, 5vw, 72px);
+  padding-block: 16px var(--sub-section);
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+    grid-template-areas:
+      "index search"
+      "index results";
+  }
+}
+
+.field-search {
+  min-width: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+
+  @media (min-width: 900px) {
+    grid-area: search;
   }
 
   .search-form {
@@ -23,25 +43,15 @@
     border-radius: 0;
     background: var(--cream);
   }
-
-  @media (min-width: 900px) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  }
-}
-
-.field-layout {
-  display: grid;
-  gap: 32px clamp(24px, 5vw, 72px);
-  padding-block: 16px var(--sub-section);
-
-  @media (min-width: 900px) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-  }
 }
 
 .field-index {
   min-width: 0;
   align-self: start;
+
+  @media (min-width: 900px) {
+    grid-area: index;
+  }
 
   .filter {
 
@@ -92,6 +102,10 @@
 
 .results {
   min-width: 0;
+
+  @media (min-width: 900px) {
+    grid-area: results;
+  }
 
   h2 {
     font-size: clamp(1.75rem, 1.4rem + 1.7vw, 3.4rem);

@@ -21,7 +21,7 @@
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 
     .species-measures {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.25rem, calc((100% - var(--measure-gap)) / 2))), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, calc((100% - var(--measure-gap)) / 2))), 1fr));
     }
 
     .species-conservation {
@@ -46,7 +46,7 @@
 
   &__photo {
     aspect-ratio: 16 / 9;
-    object-position: 50% 59%;
+    object-position: 50% 70%;
     background: var(--tint);
   }
 
@@ -83,7 +83,7 @@
 
   @include from-768 {
     &__photo {
-      aspect-ratio: 3 / 1;
+      aspect-ratio: 47 / 20;
     }
   }
 }
@@ -181,12 +181,13 @@
 
   > div {
     min-width: 0;
-    padding-block: 12px 18px;
+    padding-block: 14px 18px;
     border-top: 1px solid var(--species-line);
   }
 
   dt {
     color: var(--species-muted);
+    font-size: 0.9375rem;
   }
 
   dd {

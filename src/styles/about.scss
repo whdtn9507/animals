@@ -32,6 +32,13 @@
       object-position: var(--focus);
     }
 
+    figcaption {
+      margin-top: 7px;
+      color: var(--moss);
+      font-size: 0.875rem;
+      text-align: end;
+    }
+
     @include from-768 {
       img {
         aspect-ratio: 16 / 7;

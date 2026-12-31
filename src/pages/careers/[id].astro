@@ -69,9 +69,19 @@ const sections = [
     <div class="job-body">
       <section id="work">
         <h2>하는 일</h2>
-        <ul class="duties">
-          {data.duties.map(({ label, text }) => <li><b>{label}</b>{text}</li>)}
-        </ul>
+        <div class="job-work">
+          <figure class="job-work__photo">
+            <Photo
+              photo={photoOf(content, data.highlight.photo)}
+              sizes="(min-width: 1280px) 500px, (min-width: 900px) 44vw, calc(100vw - 40px)"
+              priority
+            />
+            <figcaption>{data.highlight.caption}</figcaption>
+          </figure>
+          <dl class="duties" aria-label="주요 업무">
+            {data.duties.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </div>
       </section>
 
       <section id="daily">
@@ -83,17 +93,10 @@ const sections = [
           ))}
         </ol>
 
-        <div class="job-highlight">
-          <Photo
-            photo={photoOf(content, data.highlight.photo)}
-            sizes="(min-width: 1280px) 363px, (min-width: 1024px) 30vw, (min-width: 600px) 40vw, calc(100vw - 40px)"
-          />
-          <div>
-            <h3>{data.highlight.title}</h3>
-            <p>{data.highlight.text}</p>
-            <p class="small muted job-highlight__caption">{data.highlight.caption}</p>
-          </div>
-        </div>
+        <aside class="job-highlight" aria-labelledby="job-highlight-title">
+          <h3 id="job-highlight-title">{data.highlight.title}</h3>
+          <p>{data.highlight.text}</p>
+        </aside>
       </section>
 
       <section id="skill">
@@ -107,19 +110,15 @@ const sections = [
         <p class="read">{data.preparationIntro}</p>
 
         <h3 id="preparation">일반적인 준비 방법</h3>
-        <table class="spec" aria-labelledby="preparation">
-          <tbody>
-            {data.preparation.map(({ label, text }) => <tr><th scope="row">{label}</th><td>{text}</td></tr>)}
-          </tbody>
-        </table>
+        <dl class="preparation" aria-labelledby="preparation">
+          {data.preparation.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+        </dl>
 
         <h3 id="hiring">실제 채용 조건의 예</h3>
         <p class="read">{data.hiringExample.intro}</p>
-        <table class="spec spaced" aria-labelledby="hiring">
-          <tbody>
-            {data.hiringExample.rows.map(({ label, text }) => <tr><th scope="row">{label}</th><td>{text}</td></tr>)}
-          </tbody>
-        </table>
+        <dl class="job-facts" aria-labelledby="hiring">
+          {data.hiringExample.rows.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+        </dl>
         {data.hiringExample.note && <p class="small muted note">{data.hiringExample.note}</p>}
       </section>
 
@@ -133,13 +132,11 @@ const sections = [
       <section id="field">
         <h2 id="field-title">취업 분야와 근무 환경</h2>
         <p class="read">{data.conditions.intro}</p>
-        <table class="spec spaced" aria-labelledby="field-title">
-          <tbody>
-            {data.conditions.rows.map(({ label, content: fact }) => (
-              <tr><th scope="row">{label}</th><td>{factText(fact)}</td></tr>
-            ))}
-          </tbody>
-        </table>
+        <dl class="job-facts" aria-labelledby="field-title">
+          {data.conditions.rows.map(({ label, content: fact }) => (
+            <div><dt>{label}</dt><dd>{factText(fact)}</dd></div>
+          ))}
+        </dl>
       </section>
 
       <section id="animal">

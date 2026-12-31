@@ -50,16 +50,16 @@ function requirementOf({ data }: (typeof careers)[number]) {
       <figure>
         <Photo
           photo={photoOf(content, featuredCareer.data.highlight.photo)}
-          sizes="(min-width: 960px) 42vw, calc(100vw - 40px)"
+          sizes="(min-width: 1440px) 700px, (min-width: 768px) 53vw, calc(100vw - 40px)"
           priority
         />
         <figcaption>{featuredCareer.data.highlight.caption}</figcaption>
       </figure>
       <div>
-        <p class="career-field__label">{featuredCareer.data.group}</p>
+        <p class="career-field__label">현장에서 하는 일</p>
         <h2 id="career-field-title">{featuredCareer.data.name}</h2>
         <p>{featuredCareer.data.summary}</p>
-        <Action variant="text" href={link(`careers/${featuredCareer.id}/`)}>{featuredCareer.data.name} 하는 일 보기</Action>
+        <Action variant="secondary" href={link(`careers/${featuredCareer.id}/`)}>{featuredCareer.data.name} 업무와 준비 과정 보기</Action>
       </div>
     </section>
   )}
