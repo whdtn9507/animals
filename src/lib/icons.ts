@@ -1,5 +1,9 @@
 // 승인된 시안의 그림입니다. 뜻은 글자로 전달하고 그림은 꾸밈으로만 씁니다.
 export const icons = {
+  book: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-2-5.5-2.7-9-2v14c3.5-.7 6.5 0 9 2 2.5-2 5.5-2.7 9-2V4c-3.5-.7-6.5 0-9 2zm0 0v14"/></g>',
+  grid: '<path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3.5 3.5h6.5V10H3.5zm10.5 0h6.5V10H14zM3.5 14H10v6.5H3.5zm10.5 0h6.5v6.5H14z"/>',
+  up: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14m-7 14V9m-4 4 4-4 4 4"/></g>',
+  external: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-9 9m8 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></g>',
   search: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g>',
   mammal: '<g fill="currentColor"><ellipse cx="5" cy="11" rx="2.1" ry="2.8"/><ellipse cx="9.4" cy="6.2" rx="2.2" ry="3"/><ellipse cx="14.6" cy="6.2" rx="2.2" ry="3"/><ellipse cx="19" cy="11" rx="2.1" ry="2.8"/><path d="M12 11.5c-3 0-5.6 3.2-5.6 5.9 0 1.9 1.4 2.8 3 2.8 1 0 1.7-.4 2.6-.4s1.6.4 2.6.4c1.6 0 3-.9 3-2.8 0-2.7-2.6-5.9-5.6-5.9z"/></g>',
   bird: '<path fill="currentColor" d="M22.5 7.2 19.7 6C19.2 4.2 17.8 3 16 3c-2.3 0-3.9 1.7-4.1 4L2 15.5l4.6-.6C7.9 17 10 18.2 12.3 18.2l-.8 2.8h1.5l.9-2.9c3.7-.6 6.1-3.6 6.1-7.6V8.6z"/><circle cx="16.5" cy="6.3" r=".9" fill="#FFFFFF"/><path fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" d="M8.5 13.5c2.2.8 4.6.2 6-2"/>',

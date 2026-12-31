@@ -1,4 +1,5 @@
 ---
+import Action from '../components/Action.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
@@ -65,7 +66,7 @@ const groups = CERTIFICATE_TYPES.map((type) => ({
                       {data.requirements.note && <p class="small muted certificate__note">{data.requirements.note}</p>}
                     </td>
                   </tr>
-                  <tr><th scope="row">공식 안내</th><td><a href={data.official.url}>{data.official.label}</a></td></tr>
+                  <tr><th scope="row">공식 안내</th><td><Action variant="external" href={data.official.url}>{data.official.label}</Action></td></tr>
                   <tr><th scope="row">정보 확인일</th><td>{data.checkedAt}</td></tr>
                 </tbody>
               </table>
@@ -83,7 +84,7 @@ const groups = CERTIFICATE_TYPES.map((type) => ({
         ‘등록’은 민간자격을 정부에 등록했다는 뜻이며, 나라가 인정한 ‘공인’과는 다릅니다. 등록번호와 공인 여부는
         민간자격정보서비스에서 찾아볼 수 있습니다.
       </p>
-      <a class="text-link" href="https://www.pqi.or.kr/">민간자격정보서비스에서 확인하기</a>
+      <Action variant="external" href="https://www.pqi.or.kr/">민간자격정보서비스에서 확인하기</Action>
     </div>
   </section>
 

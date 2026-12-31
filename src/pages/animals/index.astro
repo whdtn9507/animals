@@ -1,4 +1,5 @@
 ---
+import Action from '../../components/Action.astro';
 import Icon from '../../components/Icon.astro';
 import Photo from '../../components/Photo.astro';
 import SearchForm from '../../components/SearchForm.astro';
@@ -31,20 +32,21 @@ const open = animalNames(animals.map((animal) => animal.data.name));
             const count = animals.filter((animal) => animal.data.category === category).length;
             return (
               <li>
-                <button
-                  type="button"
+                <Action
+                  variant="filter"
                   class="category"
                   aria-pressed="false"
                   data-category={CATEGORY_KEYS[category]}
                   data-name={category}
                   data-count={count}
+                  data-availability={count > 0 ? 'available' : 'upcoming'}
                 >
                   <Icon name={CATEGORY_KEYS[category]} class="category__icon" />
                   <span class="category__text">
                     <span class="category__name">{category}</span>
                     <span class="small">{count > 0 ? `${count}종` : '준비 중'}</span>
                   </span>
-                </button>
+                </Action>
               </li>
             );
           })}
@@ -61,7 +63,7 @@ const open = animalNames(animals.map((animal) => animal.data.name));
           <span role="status"><strong id="count">{animals.length}종</strong> <span id="condition" class="muted">전체 분류</span></span>{' '}
           <span id="order" class="muted">· 가나다순</span>
         </p>
-        <button type="button" id="reset" class="results__reset" data-reset hidden>조건 모두 지우기</button>
+        <Action variant="text" id="reset" data-reset hidden>조건 모두 지우기</Action>
       </div>
 
       <ul id="cards" class="cards">
@@ -81,10 +83,10 @@ const open = animalNames(animals.map((animal) => animal.data.name));
                 class="card__photo"
               />
               <p class="meta">{category} · {family}</p>
-              <h3><a href={link(`animals/${animal.id}/`)}>{name}</a></h3>
+              <h3>{name}</h3>
               <p class="small muted"><i lang="la">{scientificName}</i></p>
               <p class="card__summary">{summary}</p>
-              <span class="card__more" aria-hidden="true">자세히 보기</span>
+              <a class="card__more" href={link(`animals/${animal.id}/`)}>{name}의 생태 알아보기</a>
             </li>
           );
         })}
@@ -98,7 +100,7 @@ const open = animalNames(animals.map((animal) => animal.data.name));
       <div id="soon" class="box results__message" hidden>
         <h3 id="soon-title"></h3>
         <p>자료를 확인한 뒤 공개합니다. 지금은 {josa(open, '을', '를')} 볼 수 있습니다.</p>
-        <button type="button" class="btn" data-reset>공개한 동물 보기</button>
+        <Action data-reset>공개한 동물 보기</Action>
       </div>
 
       <div id="none" class="box results__message" hidden>
@@ -108,7 +110,7 @@ const open = animalNames(animals.map((animal) => animal.data.name));
           <li>이름을 줄여서 다시 찾아보세요.</li>
           <li>고른 분류가 있으면 지워 보세요.</li>
         </ul>
-        <button type="button" class="btn" data-reset>조건 모두 지우기</button>
+        <Action data-reset>조건 모두 지우기</Action>
       </div>
     </div>
   </section>

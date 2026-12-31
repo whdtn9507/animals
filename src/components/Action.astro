@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { IconName } from '../lib/icons';
+import Icon from './Icon.astro';
+
+type Variant = 'primary' | 'secondary' | 'content' | 'text' | 'filter';
+type Appearance =
+  | { variant?: Variant; icon?: IconName; label?: never }
+  | { variant: 'icon'; icon: IconName; label: string };
+
+type LinkProps = Omit<HTMLAttributes<'a'>, 'href'> & { href: string };
+type ButtonProps = HTMLAttributes<'button'> & { href?: never };
+
+type Props =
+  | (Appearance & (LinkProps | ButtonProps))
+  | (LinkProps & { variant: 'external'; icon?: never; label?: never });
+
+const { href, variant = 'primary', icon, label, class: className, ...attributes } = Astro.props;
+const classes = ['action', `action--${variant}`, className];
+const symbol = variant === 'external' ? 'external' : icon;
+const linkAttributes = attributes as HTMLAttributes<'a'>;
+const buttonAttributes = attributes as HTMLAttributes<'button'>;
+---
+
+{href !== undefined ? (
+  <a {...linkAttributes} href={href} class:list={classes} aria-label={label ?? linkAttributes['aria-label']}>
+    {symbol && <Icon name={symbol} class="action__icon" />}
+    <slot />
+  </a>
+) : (
+  <button type="button" {...buttonAttributes} class:list={classes} aria-label={label ?? buttonAttributes['aria-label']}>
+    {symbol && <Icon name={symbol} class="action__icon" />}
+    <slot />
+  </button>
+)}

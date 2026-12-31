@@ -1,4 +1,6 @@
 ---
+import Action from '../components/Action.astro';
+import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import SearchForm from '../components/SearchForm.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -17,6 +19,7 @@ const publishedStory = story.data.status === 'published';
 const openAnimals = animalNames(content.animals.map((item) => item.data.name));
 const categories = ANIMAL_CATEGORIES.map((label) => ({
   label,
+  icon: CATEGORY_KEYS[label],
   count: content.animals.filter((entry) => entry.data.category === label).length,
   href: link(`animals/?category=${CATEGORY_KEYS[label]}`),
 }));
@@ -34,12 +37,12 @@ const fieldFacts = [
       <div class="wild-hero__copy">
         <h1 id="home-title" class="wild-display">야생을<br />가까이</h1>
         <p>동물이 살아가는 곳과 그들을 돌보는 사람들의 이야기.</p>
-        <a class="wild-button" href="#explore">동물 도감 탐색 <span aria-hidden="true">↓</span></a>
+        <Action href="#explore">동물 도감 탐색</Action>
       </div>
-      <a class="wild-hero__species" href={animalLink}>
-        <span>{name} 알아보기 <span aria-hidden="true">↗</span></span>
+      <Action variant="secondary" class="wild-hero__species" href={animalLink}>
+        <span>{name} 알아보기</span>
         <i lang="la">{scientificName}</i>
-      </a>
+      </Action>
     </div>
   </section>
 
@@ -51,21 +54,26 @@ const fieldFacts = [
         <SearchForm />
         <h3>분류로 찾기</h3>
         <ul class="wild-index__list">
-          {categories.map(({ label, count, href }) => (
+          {categories.map(({ label, icon, count, href }) => (
             <li>
-              <a class:list={['wild-index__link', { 'wild-index__link--available': count > 0 }]} href={href}>
+              <Action
+                variant="filter"
+                class="wild-index__link"
+                href={href}
+                icon={icon}
+                data-availability={count > 0 ? 'available' : 'upcoming'}
+              >
                 <span>{label}</span>
-                <span>{count > 0 ? `${count}종 공개` : '준비 중'}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+                <span class="wild-index__status">{count > 0 ? `${count}종 공개` : '준비 중'}</span>
+              </Action>
             </li>
           ))}
         </ul>
-        <a class="wild-link" href={link('animals/')}>동물 전체 보기 <span aria-hidden="true">↗</span></a>
+        <Action variant="secondary" icon="grid" href={link('animals/')}>동물 전체 보기</Action>
       </div>
 
       <article class="wild-specimen" aria-labelledby="featured-name">
-        <a class="wild-specimen__link" href={animalLink}>
+        <Action variant="content" class="wild-specimen__link" href={animalLink}>
           <div class="wild-specimen__frame">
             <Photo photo={photoOf(content, photos.main)} sizes="(min-width: 1400px) 780px, (min-width: 1000px) 58vw, calc(100vw - 40px)" class="wild-specimen__photo" />
           </div>
@@ -74,9 +82,11 @@ const fieldFacts = [
               <h3 id="featured-name" class="wild-display">{name}</h3>
               <p><span lang="en">{englishName}</span> <i lang="la">{scientificName}</i></p>
             </div>
-            <span class="wild-specimen__arrow" aria-hidden="true">↗</span>
           </div>
-        </a>
+          <span class="action__cue wild-specimen__cue">
+            <Icon name="book" class="action__icon" />{name}의 생태 알아보기
+          </span>
+        </Action>
         <p class="wild-specimen__summary">{summary}</p>
         <dl class="wild-specimen__facts">
           {fieldFacts.map(({ label, value }) => (
@@ -106,7 +116,7 @@ const fieldFacts = [
             {publishedStory ? <a href={link(`stories/${story.id}/`)}>{story.data.title}</a> : story.data.title}
           </h3>
           <p>{story.data.teaser}{!publishedStory && ' 공식 자료를 확인한 뒤 공개합니다.'}</p>
-          <a class="wild-link" href={link('stories/')}>이야기 목록 보기 <span aria-hidden="true">↗</span></a>
+          <Action variant="text" href={link('stories/')}>이야기 목록 보기</Action>
         </div>
       </article>
     </div>
@@ -118,8 +128,8 @@ const fieldFacts = [
         <h2 id="careers-title" class="wild-display">야생을<br />돌보는 일</h2>
         <p>동물과 함께하는 직업의 하는 일과 필요한 자격을 살펴보세요.</p>
         <div class="wild-careers__links">
-          <a class="wild-link" href={link('careers/')}>직업 모두 보기 <span aria-hidden="true">↗</span></a>
-          <a class="wild-link" href={link('certificates/')}>자격증 알아보기 <span aria-hidden="true">↗</span></a>
+          <Action variant="text" href={link('careers/')}>직업 모두 보기</Action>
+          <Action variant="text" href={link('certificates/')}>자격증 알아보기</Action>
         </div>
       </div>
       <div class="wild-careers__list">
@@ -132,9 +142,9 @@ const fieldFacts = [
             <div class="wild-careers__details">
               <p>{data.summary}</p>
               <p><strong>{data.requirement.label}</strong> {factText(data.requirement.content)}</p>
-              <a class="wild-link" href={link(data.status === 'published' ? `careers/${id}/` : `careers/#${id}`)}>
-                {data.name} 알아보기 <span aria-hidden="true">↗</span>
-              </a>
+              <Action variant="text" href={link(data.status === 'published' ? `careers/${id}/` : `careers/#${id}`)}>
+                {data.name} 알아보기
+              </Action>
             </div>
           </details>
         ))}
@@ -148,17 +158,17 @@ const fieldFacts = [
         <div>
           <h2 class="wild-display">사육사를 꿈꾸던 마음에서</h2>
           <p>동물에 대한 오랜 관심과 사육사를 꿈꾸던 경험을 웹 디자인과 개발로 옮긴 개인 프로젝트입니다.</p>
-          <a class="wild-link" href={link('about/')}>프로젝트 소개 <span aria-hidden="true">↗</span></a>
+          <Action variant="text" href={link('about/')}>프로젝트 소개</Action>
         </div>
         <div>
           <p>확인한 자료만 싣고, 모르는 것은 ‘미확인’으로 적습니다.</p>
-          <a class="wild-link" href={link('about/#criteria')}>정보와 사진의 기준 <span aria-hidden="true">↗</span></a>
-          <a class="wild-link" href={link('about/#feedback')}>의견과 오류 제보 <span aria-hidden="true">↗</span></a>
+          <Action variant="text" href={link('about/#criteria')}>정보와 사진의 기준</Action>
+          <Action variant="text" href={link('about/#feedback')}>의견과 오류 제보</Action>
         </div>
       </div>
       <div class="wild-footer__bottom">
         <span>ANIMALS</span>
-        <a class="wild-link" href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+        <Action variant="icon" href="#top" icon="up" label="맨 위로" title="맨 위로" />
       </div>
     </div>
   </footer>
