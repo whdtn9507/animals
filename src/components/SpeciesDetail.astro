@@ -1,0 +1,230 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Action from './Action.astro';
+import Photo from './Photo.astro';
+import { photoOf, pick, storiesOfAnimal, type loadContent } from '../lib/content';
+import { factText, josa, link } from '../lib/text';
+import '../styles/animal-detail.scss';
+
+interface Props {
+  animal: CollectionEntry<'animals'>;
+  content: Awaited<ReturnType<typeof loadContent>>;
+}
+
+const { animal, content } = Astro.props;
+const {
+  name, englishName, scientificName, category, family, summary, photos, facts,
+  factsNote, conservation, behaviors, habitatStory, survey, coexistence, careers,
+} = animal.data;
+
+const stories = storiesOfAnimal(content, animal.id);
+const story =
+  stories.find((item) => item.data.status === 'published') ??
+  stories.find((item) => item.data.status === 'draft');
+
+const stats = [
+  { label: '몸길이', fact: facts.bodyLength },
+  { label: '몸무게', fact: facts.weight },
+  { label: '임신 기간', fact: facts.gestation },
+  { label: '한 번에 낳는 새끼', fact: facts.litterSize },
+];
+
+const tables = [
+  {
+    id: 'body',
+    title: '신체 특징',
+    rows: [['꼬리', facts.tailLength], ['털', facts.fur], ['수명', facts.lifespan], ['분류', facts.taxonomy]],
+  },
+  {
+    id: 'food',
+    title: '먹이와 습성',
+    rows: [['먹이', facts.diet], ['활동 시간', facts.activity], ['사회성', facts.social]],
+  },
+  {
+    id: 'place',
+    title: '사는 곳',
+    rows: [['환경', facts.habitat], ['보금자리', facts.shelter], ['국내 분포', facts.koreaRange]],
+  },
+] as const;
+
+const international =
+  'value' in conservation.international
+    ? `${conservation.international.value}. 평가 기준 시점 ${factText(conservation.assessedAt)}`
+    : factText(conservation.international);
+
+const protection = [
+  { label: '국내', text: factText(conservation.korea) },
+  { label: '국제', text: international },
+  { label: '위협', text: factText(conservation.threats) },
+];
+
+const sections = [
+  { id: 'facts', title: '한눈에 보기' },
+  behaviors.length > 0 && { id: 'life', title: '행동과 습성' },
+  habitatStory && { id: 'habitat', title: '서식지' },
+  { id: 'together', title: '함께 사는 방법' },
+  { id: 'related', title: story ? '이야기와 직업' : '돌보는 직업' },
+].filter((section) => section !== false && section !== undefined);
+---
+
+<article class="species" aria-labelledby="species-title">
+  <header class="species-hero">
+    <div class="species-wrap species-hero__layout">
+      <div class="species-hero__intro">
+        <p class="species-hero__taxon">{category} · {family}</p>
+        <h1 id="species-title">{name}</h1>
+        <p class="species-hero__names">
+          <span lang="en">{englishName}</span><span>학명 <i lang="la">{scientificName}</i></span>
+        </p>
+        <p class="species-hero__summary">{summary}</p>
+      </div>
+      <Photo
+        photo={photoOf(content, photos.main)}
+        sizes="(min-width: 1600px) 990px, (min-width: 1024px) 59vw, 100vw"
+        priority
+        detailed
+        class="species-hero__photo"
+      />
+    </div>
+  </header>
+
+  <div class="species-wrap species-reading">
+    <nav class="species-toc" aria-labelledby="species-toc-title">
+      <h2 id="species-toc-title">이 페이지의 내용</h2>
+      <ul>
+        {sections.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="species-chapters">
+      <section id="facts" class="species-chapter">
+        <h2>한눈에 보기</h2>
+        <dl class="species-measures">
+          {stats.map(({ label, fact }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{factText(fact).split('~').map((part, index) => <Fragment>{index > 0 && <>~<wbr /></>}{part}</Fragment>)}</dd>
+            </div>
+          ))}
+        </dl>
+        {factsNote && <p class="species-note">{factsNote}</p>}
+
+        <div class="species-facts">
+          {tables.map(({ id, title, rows }) => (
+            <div>
+              <h3 id={`table-${id}`}>{title}</h3>
+              <table aria-labelledby={`table-${id}`}>
+                <tbody>
+                  {rows.map(([label, fact]) => (
+                    <tr><th scope="row">{label}</th><td>{factText(fact)}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+
+        <aside class="species-conservation" aria-labelledby="species-protection-title">
+          <h3 id="species-protection-title">보호가 필요한 동물입니다</h3>
+          <dl>
+            {protection.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </aside>
+      </section>
+
+      {behaviors.length > 0 && (
+        <section id="life" class="species-chapter">
+          <h2>행동과 습성</h2>
+          <div class="species-observations">
+            {behaviors.map((behavior, index) => (
+              <figure class:list={['species-observation', { 'species-observation--lead': index === 0 }]}>
+                <Photo
+                  photo={photoOf(content, behavior.photo)}
+                  sizes={index === 0 ? '(min-width: 1024px) 49vw, calc(100vw - 40px)' : '(min-width: 700px) 44vw, calc(100vw - 40px)'}
+                />
+                <figcaption>
+                  <h3>{behavior.title}</h3>
+                  <p>{behavior.text}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {habitatStory && (
+        <section id="habitat" class="species-chapter">
+          <h2>서식지</h2>
+          <div class="species-habitat__intro">
+            <h3>{habitatStory.title}</h3>
+            <p>{habitatStory.text}</p>
+          </div>
+          {photos.habitat && (
+            <Photo
+              photo={photoOf(content, photos.habitat)}
+              sizes="(min-width: 1600px) 1150px, (min-width: 1024px) 71vw, calc(100vw - 40px)"
+              class="species-habitat__photo"
+            />
+          )}
+          {survey && (
+            <div class="species-survey">
+              <div>
+                <h3>{survey.title}</h3>
+                <p class="species-survey__figure">{survey.figure}</p>
+                <p>{survey.text}</p>
+              </div>
+              <dl>
+                {survey.rows.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+              </dl>
+            </div>
+          )}
+        </section>
+      )}
+
+      <section id="together" class="species-chapter">
+        <h2>함께 사는 방법</h2>
+        <div class="species-guide">
+          <h3>{coexistence.title}</h3>
+          <div>
+            <ul class="bullets">
+              {coexistence.steps.map((step) => <li>{step}</li>)}
+            </ul>
+            <div class="species-guide__links">
+              {coexistence.links.map(({ label, url }) => <Action variant="external" href={url}>{label}</Action>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="related" class="species-chapter">
+        <h2>{story ? `${name}의 이야기와 돌보는 직업` : `${josa(name, '을', '를')} 돌보는 직업`}</h2>
+        <ul class="species-related">
+          {story && (
+            <li>
+              <p>{name} 이야기</p>
+              <div>
+                <h3><a href={link(`stories/${story.id}/`)}>{story.data.title}</a></h3>
+                <p>{story.data.status === 'published' ? story.data.teaser : '공식 자료를 확인한 뒤 공개할 이야기입니다.'}</p>
+              </div>
+            </li>
+          )}
+          {careers.map(({ career, text }) => {
+            const { data, id } = pick(content.careers, career.id);
+            return (
+              <li>
+                <p>{josa(name, '을', '를')} 돌보는 직업</p>
+                <div>
+                  <h3><a href={link(data.status === 'published' ? `careers/${id}/` : `careers/#${id}`)}>{data.name}</a></h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <Action variant="secondary" icon="grid" class="species-back" href={link('animals/')} data-back-to-list>
+          동물 목록으로 돌아가기
+        </Action>
+      </section>
+    </div>
+  </div>
+</article>
