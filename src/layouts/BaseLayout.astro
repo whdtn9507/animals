@@ -13,11 +13,12 @@ interface Props {
   /** 홈과 동물 상세는 큰 글자(brand), 목록과 정보 화면은 작은 글자(info)를 씁니다. */
   scale?: 'brand' | 'info';
   noindex?: boolean;
+  editorial?: boolean;
   /** 주소를 공유할 때 보이는 사진. 없으면 홈의 첫 사진을 씁니다. */
   photo?: CollectionEntry<'photos'>;
 }
 
-const { title, description, menu, scale = 'info', noindex = false, photo } = Astro.props;
+const { title, description, menu, scale = 'info', noindex = false, editorial = false, photo } = Astro.props;
 const fullTitle = title ? `${title} | ANIMALS` : 'ANIMALS | 우리가 몰랐던 동물의 세계';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
@@ -49,6 +50,7 @@ const shareImage = await getImage({
     <link rel="icon" href="data:," />
     <Font cssVariable="--font-sans" />
     <Font cssVariable="--font-serif" />
+    {editorial && <Font cssVariable="--font-editorial" />}
     <noscript>
       <style is:inline>
         .site-header__menu[hidden] { display: block; }
@@ -57,13 +59,13 @@ const shareImage = await getImage({
       </style>
     </noscript>
   </head>
-  <body class={`is-${scale}`}>
+  <body class:list={[`is-${scale}`, editorial && 'is-editorial']} id={editorial ? 'top' : undefined}>
     <a class="skip-link" href="#main">본문 바로가기</a>
     <SiteHeader current={menu} />
     <slot name="before-main" />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
+    <slot name="footer"><SiteFooter /></slot>
   </body>
 </html>

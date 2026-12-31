@@ -18,6 +18,18 @@ export default defineConfig({
   // 글꼴은 빌드할 때 내려받아 사이트와 함께 배포합니다. 방문자가 다른 서버에 접속하지 않습니다.
   fonts: [
     {
+      // 명조는 홈 제목에만 내려받고, 본문과 다른 화면은 기존 글꼴을 사용합니다.
+      provider: fontProviders.google(),
+      name: 'Noto Serif KR',
+      cssVariable: '--font-editorial',
+      weights: [500],
+      styles: ['normal'],
+      subsets: ['korean', 'latin'],
+      fallbacks: ['serif'],
+      options: { experimental: { glyphs: ['야생을가까이동물도감수달야생을돌보는일사육사를꿈꾸던마음에서' + usedGlyphs.slice(0, 95) + '이야기구조된두마리가만나기까지'] } },
+    },
+
+    {
       provider: fontProviders.google(),
       name: 'Noto Sans KR',
       cssVariable: '--font-sans',
