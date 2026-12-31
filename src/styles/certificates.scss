@@ -19,6 +19,11 @@
   align-self: start;
   min-width: 0;
 
+  h2 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+
   > ul > li {
     padding-block: 4px 8px;
     border-top: 1px solid var(--line);
@@ -108,17 +113,21 @@
   }
 }
 
-.is-editorial-subpage .certificate-masthead {
-  padding-bottom: clamp(20px, 4vw, 42px);
+.certificate-masthead {
+  padding-top: clamp(24px, 4vw, 48px);
   background: var(--paper);
   color: var(--ink);
+
+  h1 {
+    font-size: clamp(1.8rem, 1.45rem + 1.6vw, 3.05rem);
+  }
 
   .certificate-intro {
     display: grid;
     align-items: end;
     gap: 14px clamp(20px, 6vw, 80px);
     padding-bottom: clamp(18px, 4vw, 36px);
-    box-shadow: inset 0 -1px var(--line);
+    border-bottom: 1px solid var(--line);
 
     @media (min-width: 900px) {
       grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

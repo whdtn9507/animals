@@ -21,32 +21,32 @@ const isFeaturedOpen = featured.data.status === 'published';
 const notActual = '자료 사진이며, 이야기 속 수달이 아닙니다.';
 ---
 
-<BaseLayout subpage
+<BaseLayout subpage editorial
   title="동물 이야기"
   menu="stories"
   description="동물에게 일어난 일과 그 곁에서 돕는 사람들의 이야기를 소개합니다."
 >
-  <section class="journal-cover">
+  <section class="journal-cover" aria-labelledby="journal-title">
     <div class="sub-wrap">
       <div class="journal-cover__heading">
-        <h1>동물 이야기</h1>
+        <h1 id="journal-title">동물 이야기</h1>
         <p>
           동물에게 일어난 일과 그 곁에서 돕는 사람들을 소개합니다.{noneOpen && ` 지금은 ${countWord(stories.length)} 편 모두 공개를 준비하고 있습니다.`}
         </p>
+        <Action variant="text" href="#journal-topics">주제별 이야기 보기</Action>
       </div>
-      <h2 class="featured-title">대표 이야기</h2>
-      <article class="featured-story">
+      <article class="featured-story" aria-labelledby="featured-headline">
         <figure>
           <Photo
             photo={photoOf(content, featured.data.photo)}
-            sizes="(min-width: 1600px) 900px, (min-width: 900px) 57vw, calc(100vw - 40px)"
+            sizes="(min-width: 1480px) 1320px, 92vw"
             priority
           />
           <figcaption class="featured-story__caption">{notActual}</figcaption>
         </figure>
         <div class="featured-story__text">
-          <p class="meta">{featured.data.topic}</p>
-          <h3>{featured.data.title}</h3>
+          <p class="meta">대표 이야기 · {featured.data.topic}</p>
+          <h2 id="featured-headline">{featured.data.title}</h2>
           <p>{featured.data.teaser}</p>
           {!isFeaturedOpen && <p class="story-status">공개 준비 중</p>}
           {featured.data.status !== 'planned' && (
@@ -59,7 +59,7 @@ const notActual = '자료 사진이며, 이야기 속 수달이 아닙니다.';
     </div>
   </section>
 
-  <section class="sub-wrap stories">
+  <section class="sub-wrap stories" id="journal-topics">
     <div class="stories__index">
       <h2>주제별 이야기</h2>
       <div class="chips" role="group" aria-label="이야기 주제">

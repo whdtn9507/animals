@@ -21,7 +21,7 @@ interface Props {
   photo?: CollectionEntry<'photos'>;
 }
 
-const { title, description, menu, scale = 'info', noindex = false, subpage = false, editorial = subpage, photo } = Astro.props;
+const { title, description, menu, scale = 'info', noindex = false, subpage = false, editorial = false, photo } = Astro.props;
 const fullTitle = title ? `${title} | ANIMALS` : 'ANIMALS | 우리가 몰랐던 동물의 세계';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 

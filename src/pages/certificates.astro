@@ -24,7 +24,7 @@ const groups = CERTIFICATE_TYPES.map((type) => ({
 >
   <Breadcrumb slot="before-main" parents={[{ name: '진로', path: 'careers/' }]} current="자격증" />
 
-  <header class="sub-hero certificate-masthead">
+  <header class="certificate-masthead">
     <div class="sub-wrap certificate-intro">
       <h1>동물 관련 자격증</h1>
       <p>
@@ -35,7 +35,8 @@ const groups = CERTIFICATE_TYPES.map((type) => ({
   </header>
 
   <div class="sub-wrap certificate-layout">
-    <nav class="certificate-index" aria-label="자격 유형과 자격증">
+    <nav class="certificate-index" aria-labelledby="credential-index-title">
+      <h2 id="credential-index-title">자격 유형으로 찾기</h2>
       <ul>
         {groups.map(({ type, items }, index) => (
           <li>

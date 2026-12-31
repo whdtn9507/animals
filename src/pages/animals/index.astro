@@ -20,16 +20,16 @@ const open = animalNames(animals.map((animal) => animal.data.name));
   menu="animals"
   description="이름이나 분류로 동물을 찾아봅니다. 공공기관 자료로 확인을 마친 동물만 싣습니다."
 >
-  <header class="sub-hero field-intro">
-    <div class="sub-wrap field-intro__layout">
+  <header class="sub-wrap field-intro">
+    <div>
       <h1>동물 찾아보기</h1>
       <p>이름으로 찾거나 분류를 골라 보세요. 확인을 마친 동물만 보여 줍니다.</p>
     </div>
+    <SearchForm large />
   </header>
 
   <div class="sub-wrap field-layout">
-    <aside class="field-index" aria-label="동물 검색과 분류">
-      <SearchForm large />
+    <aside class="field-index" aria-label="동물 분류">
       <div class="filter">
         <h2 id="filter-title">분류로 좁히기</h2>
         <ul class="categories" aria-labelledby="filter-title">

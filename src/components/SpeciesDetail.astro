@@ -70,6 +70,13 @@ const sections = [
 <article class="species" aria-labelledby="species-title">
   <header class="species-hero">
     <div class="species-wrap species-hero__layout">
+      <Photo
+        photo={photoOf(content, photos.main)}
+        sizes="(min-width: 1600px) 1500px, 90vw"
+        priority
+        detailed
+        class="species-hero__photo"
+      />
       <div class="species-hero__intro">
         <p class="species-hero__taxon">{category} · {family}</p>
         <h1 id="species-title">{name}</h1>
@@ -78,13 +85,6 @@ const sections = [
         </p>
         <p class="species-hero__summary">{summary}</p>
       </div>
-      <Photo
-        photo={photoOf(content, photos.main)}
-        sizes="(min-width: 1600px) 990px, (min-width: 1024px) 59vw, 100vw"
-        priority
-        detailed
-        class="species-hero__photo"
-      />
     </div>
   </header>
 

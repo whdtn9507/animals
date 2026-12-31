@@ -28,6 +28,7 @@ const summary = [
 ];
 const sections = [
   { id: 'work', title: '하는 일' },
+  { id: 'daily', title: data.dayExample.title },
   { id: 'skill', title: '필요한 역량' },
   { id: 'ready', title: '준비 과정과 관련 학과' },
   { id: 'certificate', title: '관련 자격증' },
@@ -41,7 +42,7 @@ const sections = [
 <BaseLayout subpage title={data.name} menu="careers" description={`${data.name}: ${data.summary}`}>
   <Breadcrumb slot="before-main" parents={[{ name: '진로', path: 'careers/' }]} current={data.name} />
 
-  <header class="sub-hero">
+  <header class="job-heading">
     <div class="sub-wrap job-intro">
       <div class="job-title">
         <p class="job-title__group">{data.group}</p>
@@ -71,8 +72,10 @@ const sections = [
         <ul class="duties">
           {data.duties.map(({ label, text }) => <li><b>{label}</b>{text}</li>)}
         </ul>
+      </section>
 
-        <h3>{data.dayExample.title}</h3>
+      <section id="daily">
+        <h2>{data.dayExample.title}</h2>
         <p class="read">{data.dayExample.intro}</p>
         <ol class="timeline">
           {data.dayExample.items.map(({ time, text }) => (

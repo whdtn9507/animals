@@ -1,28 +1,41 @@
 @use 'media' as *;
 
 .about-cover {
-  > .sub-wrap {
-    display: grid;
-    align-items: center;
-    gap: 20px clamp(24px, 6vw, 88px);
+  padding-top: clamp(28px, 6vw, 82px);
 
-    @media (min-width: 850px) {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  &__intro {
+    max-width: 51rem;
+    margin-inline: auto;
+    text-align: center;
+
+    h1 {
+      max-width: 21ch;
+      margin-inline: auto;
+      font-size: clamp(2rem, 1.35rem + 3vw, 4.55rem);
+      letter-spacing: -0.047em;
+      line-height: 1.16;
     }
-  }
 
-  &__intro p {
-    max-width: 43ch;
-    margin-top: 17px;
+    p {
+      max-width: 56ch;
+      margin: 15px auto 0;
+      color: var(--moss);
+    }
   }
 
   &__photo {
     min-width: 0;
-    margin: 0;
+    margin: clamp(22px, 4.2vw, 56px) 0 0;
 
     img {
       aspect-ratio: 5 / 4;
       object-position: var(--focus);
+    }
+
+    @include from-768 {
+      img {
+        aspect-ratio: 16 / 7;
+      }
     }
   }
 }
@@ -107,9 +120,4 @@
   .action {
     margin-top: 16px;
   }
-}
-
-.is-editorial-subpage .about-cover h1 {
-  max-width: none;
-  font-size: clamp(2.25rem, 1.35rem + 3.3vw, 5rem);
 }

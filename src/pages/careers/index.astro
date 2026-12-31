@@ -1,13 +1,16 @@
 ---
 import Action from '../../components/Action.astro';
+import Photo from '../../components/Photo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
 import '../../styles/career-list.scss';
 import { CAREER_GROUPS, CAREER_GROUP_TEXT } from '../../lib/categories';
-import { loadContent, pick } from '../../lib/content';
+import { loadContent, photoOf, pick } from '../../lib/content';
 import { countWord, factText, link } from '../../lib/text';
 
-const { careers, certificates } = await loadContent();
+const content = await loadContent();
+const { careers, certificates } = content;
+const featuredCareer = careers.find(({ data }) => data.status === 'published');
 
 const groups = CAREER_GROUPS.map((name) => ({
   name,
@@ -29,7 +32,7 @@ function requirementOf({ data }: (typeof careers)[number]) {
   menu="careers"
   description="동물을 돌보고, 치료하고, 연구하는 직업의 하는 일과 관련 분야를 살펴봅니다."
 >
-  <header class="sub-hero career-masthead">
+  <header class="career-masthead">
     <div class="sub-wrap career-intro">
       <div>
         <h1>동물 곁에서 일하는 {countWord(careers.length)} 가지 방법</h1>
@@ -41,6 +44,26 @@ function requirementOf({ data }: (typeof careers)[number]) {
       </nav>
     </div>
   </header>
+
+  {featuredCareer?.data.status === 'published' && (
+    <section class="sub-wrap career-field" aria-labelledby="career-field-title">
+      <figure>
+        <Photo
+          photo={photoOf(content, featuredCareer.data.highlight.photo)}
+          sizes="(min-width: 960px) 42vw, calc(100vw - 40px)"
+          priority
+        />
+        <figcaption>{featuredCareer.data.highlight.caption}</figcaption>
+      </figure>
+      <div>
+        <p class="career-field__label">{featuredCareer.data.group}</p>
+        <h2 id="career-field-title">{featuredCareer.data.name}</h2>
+        <p>{featuredCareer.data.summary}</p>
+        <Action variant="text" href={link(`careers/${featuredCareer.id}/`)}>{featuredCareer.data.name} 하는 일 보기</Action>
+      </div>
+    </section>
+  )}
+
   <div class="sub-wrap">
     <div class="career-groups">
       {groups.map(({ name, items }, index) => (

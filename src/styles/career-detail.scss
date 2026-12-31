@@ -1,51 +1,60 @@
 @use 'media' as *;
 
-.job-intro {
-  display: grid;
-  align-items: end;
-  gap: 18px clamp(32px, 8vw, 112px);
-
-  @media (min-width: 900px) {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  }
+.job-heading {
+  padding-block: clamp(20px, 4vw, 44px) 0;
 }
 
 .job-title {
   &__group {
-    color: var(--signal);
+    color: var(--moss);
     font-weight: 700;
   }
 
   h1 {
-    margin-block: 6px 18px;
+    margin-block: 4px 10px;
+    font-size: clamp(2rem, 1.45rem + 2.5vw, 4rem);
+    line-height: 1.12;
   }
 
   .lead {
-    max-width: 45ch;
+    max-width: 58ch;
   }
 }
 
 .job-summary {
-  border-block-start: 1px solid #717868;
+  display: grid;
+  margin-top: 18px;
+  border-block: 1px solid var(--line);
 
   > div {
     display: grid;
-    grid-template-columns: minmax(4rem, 1fr) minmax(0, 3fr);
-    gap: 10px;
-    padding-block: 10px;
-    border-bottom: 1px solid #717868;
+    gap: 4px;
+    padding: 10px;
+  }
+
+  > div + div {
+    border-top: 1px solid var(--line);
   }
 
   dt {
-    color: var(--signal);
+    color: var(--forest);
     font-weight: 700;
+  }
+
+  @include from-768 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    > div + div {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
   }
 }
 
 .job-detail {
   display: grid;
   gap: 24px clamp(22px, 6vw, 82px);
-  padding-block: var(--sub-section);
+  padding-block: clamp(24px, 4vw, 54px) var(--sub-section);
 
   @include from-1024 {
     grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
