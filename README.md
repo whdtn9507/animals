@@ -4,6 +4,8 @@
 
 동물, 이야기, 진로, 자격증, 소개 화면이 있습니다. 상세 내용은 수달과 사육사부터 실었고, 이야기는 공개 전 원고입니다.
 
+사이트: https://whdtn9507.github.io/animals/
+
 ## 사용 기술
 
 Astro, TypeScript, SCSS, JSON과 Markdown
@@ -19,6 +21,10 @@ Node.js 22.23.4 이상이 필요합니다.
 | `npm run check` | 타입 오류 검사 |
 | `npm run build` | 타입과 자료를 검사한 뒤 `dist`에 사이트 만들기 |
 | `npm run preview` | 만든 사이트 확인 |
+
+## 배포
+
+`main`에 올리면 GitHub Actions가 사이트를 만들어 GitHub Pages에 공개합니다. 설정은 `.github/workflows/deploy.yml`에 있습니다.
 
 ## 자료
 
