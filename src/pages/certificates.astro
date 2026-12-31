@@ -1,6 +1,7 @@
 ---
 import Action from '../components/Action.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import UnderlineNav from '../components/UnderlineNav.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
 import '../styles/certificates.scss';
@@ -35,20 +36,24 @@ const groups = CERTIFICATE_TYPES.map((type) => ({
   </header>
 
   <div class="sub-wrap certificate-layout">
-    <nav class="certificate-index" aria-labelledby="credential-index-title">
-      <h2 id="credential-index-title">자격 유형으로 찾기</h2>
-      <ul>
-        {groups.map(({ type, items }, index) => (
-          <li>
-            <a href={`#qualification-${index}`}>{type}</a>
-            <ul>{items.map((item) => <li><a href={`#${item.id}`}>{item.data.name}</a></li>)}</ul>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div class="certificate-index">
+      <h2>자격 유형으로 찾기</h2>
+      <UnderlineNav
+        stacked
+        label="자격 유형으로 찾기"
+        sections={groups.map(({ type }, index) => ({ id: `qualification-${index}`, label: type }))}
+      />
+      <nav class="certificate-index__records" aria-label="개별 자격증으로 이동">
+        <ul>
+          {groups.flatMap(({ items }) => items.map((item) => (
+            <li><a href={`#${item.id}`}>{item.data.name}</a></li>
+          )))}
+        </ul>
+      </nav>
+    </div>
     <div class="certificate-records">
       {groups.map(({ type, items }, index) => (
-        <section class="certificate-group" id={`qualification-${index}`}>
+        <section class="certificate-group" id={`qualification-${index}`} tabindex="-1">
             <div>
               <h2>{type}</h2>
               <p>{CERTIFICATE_TYPE_TEXT[type]}</p>

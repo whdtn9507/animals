@@ -1,6 +1,7 @@
 ---
 import Action from '../../components/Action.astro';
 import Photo from '../../components/Photo.astro';
+import UnderlineNav from '../../components/UnderlineNav.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
 import '../../styles/career-list.scss';
@@ -39,9 +40,12 @@ function requirementOf({ data }: (typeof careers)[number]) {
         <p>하는 일부터 준비 과정까지, 궁금한 직업을 살펴보세요.</p>
       </div>
 
-      <nav class="chapter-links" aria-label="직업 분류">
-        {groups.map(({ name }, index) => <a href={`#group-${index + 1}`}>{name}</a>)}
-      </nav>
+      <div class="career-intro__navigation">
+        <UnderlineNav
+          label="직업 분류"
+          sections={groups.map(({ name }, index) => ({ id: `group-${index + 1}`, label: name }))}
+        />
+      </div>
     </div>
   </header>
 
@@ -69,7 +73,7 @@ function requirementOf({ data }: (typeof careers)[number]) {
       {groups.map(({ name, items }, index) => (
         <section class="career-group" aria-labelledby={`group-${index + 1}`}>
           <div>
-            <h2 id={`group-${index + 1}`}>{name}</h2>
+            <h2 id={`group-${index + 1}`} tabindex="-1">{name}</h2>
             <p>{CAREER_GROUP_TEXT[name]}</p>
           </div>
           <ul class="career-group__list">

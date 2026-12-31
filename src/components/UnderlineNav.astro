@@ -1,0 +1,171 @@
+---
+type Section = { id: string; label: string };
+type Filter = { value: string; label: string };
+type Props = {
+  label: string;
+  stacked?: boolean;
+} & (
+  | { sections: Section[]; filters?: never }
+  | { filters: Filter[]; sections?: never }
+);
+
+const { label, stacked, sections, filters } = Astro.props;
+const classes = ['underline-nav', { 'underline-nav--stacked': stacked }];
+---
+
+{sections && (
+  <nav class:list={classes} aria-label={label} data-section-nav>
+    <ul class="underline-nav__items">
+      {sections.map(({ id, label }) => (
+        <li>
+          <a class="underline-nav__item" href={'#' + id}>
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+{filters && (
+  <div class:list={[...classes, 'underline-nav--filter']} role="group" aria-label={label}>
+    <div class="underline-nav__items">
+      {filters.map(({ value, label }, index) => (
+        <button type="button" class="underline-nav__item" aria-pressed={index === 0} data-topic={value}>
+          {label}
+        </button>
+      ))}
+    </div>
+  </div>
+)}
+
+<style lang="scss">
+  .underline-nav {
+    min-inline-size: 0;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .underline-nav__items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0 clamp(8px, 2vw, 24px);
+
+    > li {
+      display: flex;
+      min-inline-size: 0;
+    }
+  }
+
+  .underline-nav__item {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 48px;
+    max-inline-size: 100%;
+    padding: 6px 8px;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--moss);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--forest-hover);
+      background: rgb(35 69 54 / 0.06);
+    }
+
+    &:active {
+      background: rgb(35 69 54 / 0.11);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: -4px;
+      box-shadow: none;
+    }
+
+    &[aria-current='location'],
+    &[aria-pressed='true'] {
+      border-block-end-color: var(--forest);
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    @media (forced-colors: active) {
+      &[aria-current='location'],
+      &[aria-pressed='true'] {
+        border-block-end-color: Highlight;
+      }
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .underline-nav--stacked .underline-nav__items {
+      display: grid;
+    }
+
+    .underline-nav--stacked .underline-nav__item {
+      flex: 1;
+    }
+  }
+
+  @media (scripting: none) {
+    .underline-nav--filter {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  for (const navigation of document.querySelectorAll<HTMLElement>('[data-section-nav]')) {
+    const sections = [...navigation.querySelectorAll<HTMLAnchorElement>('a')].flatMap((link) => {
+      const target = document.getElementById(link.hash.slice(1));
+      return target ? [{ link, target }] : [];
+    });
+    if (!sections.length) continue;
+
+    let current: HTMLAnchorElement | undefined;
+    let frame = 0;
+
+    function show(link: HTMLAnchorElement) {
+      if (link === current) return;
+      navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'location');
+      current = link;
+    }
+
+    function updateFromScroll() {
+      frame = 0;
+      const marker = Math.min(window.innerHeight * 0.25, 120);
+      const visible = sections.findLast(({ target }) => target.getBoundingClientRect().top <= marker);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      show((atEnd ? sections.at(-1) : visible)?.link ?? sections[0].link);
+    }
+
+    function updateFromHash() {
+      const id = window.location.hash.slice(1);
+      const target = document.getElementById(id);
+      const match = target && sections.find((section) => section.target.contains(target));
+      if (match) show(match.link);
+      else updateFromScroll();
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateFromScroll);
+    }
+
+    updateFromHash();
+    window.addEventListener('hashchange', updateFromHash);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) scheduleUpdate();
+    });
+  }
+</script>

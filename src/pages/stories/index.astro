@@ -1,6 +1,7 @@
 ---
 import Action from '../../components/Action.astro';
 import Photo from '../../components/Photo.astro';
+import UnderlineNav from '../../components/UnderlineNav.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
 import '../../styles/story-list.scss';
@@ -62,10 +63,11 @@ const notActual = '자료 사진이며, 이야기 속 수달이 아닙니다.';
   <section class="sub-wrap stories" id="journal-topics">
     <div class="stories__index">
       <h2>주제별 이야기</h2>
-      <div class="chips" role="group" aria-label="이야기 주제">
-        {['전체', ...topics].map((topic, index) => (
-          <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-topic={index === 0 ? '' : topic}>{topic}</button>
-        ))}
+      <div class="stories__topics">
+        <UnderlineNav
+          label="이야기 주제"
+          filters={[{ value: '', label: '전체' }, ...topics.map((topic) => ({ value: topic, label: topic }))]}
+        />
       </div>
       <p class="stories__count" role="status">
         <strong id="count">{others}편</strong> <span id="condition" class="muted">전체 주제 (대표 이야기 제외)</span>
