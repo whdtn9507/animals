@@ -1,0 +1,12 @@
+// 색, 글자, 간격 설정은 공통 요소를 만들 때(T-13) 승인된 시안의 값으로 채웁니다.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

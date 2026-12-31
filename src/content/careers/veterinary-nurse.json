@@ -1,0 +1,17 @@
+{
+  "status": "planned",
+  "name": "동물보건사",
+  "order": 4,
+  "group": "치료하는 일",
+  "summary": "수의사의 지도를 받아 동물을 간호하고 진료를 돕습니다.",
+  "field": "동물병원",
+  "requirement": {
+    "label": "관련 자격증",
+    "content": {
+      "value": "동물보건사 (국가자격)"
+    }
+  },
+  "certificates": [
+    "veterinary-nurse"
+  ]
+}

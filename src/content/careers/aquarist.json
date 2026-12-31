@@ -1,0 +1,14 @@
+{
+  "status": "planned",
+  "name": "아쿠아리스트",
+  "order": 2,
+  "group": "돌보는 일",
+  "summary": "수족관에서 물속 생물의 환경을 만들고 먹이와 건강을 관리합니다.",
+  "field": "수족관",
+  "requirement": {
+    "label": "채용 조건",
+    "content": {
+      "unconfirmed": true
+    }
+  }
+}

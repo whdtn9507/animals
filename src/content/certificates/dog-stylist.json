@@ -1,0 +1,21 @@
+{
+  "type": "공인 민간자격",
+  "name": "반려견스타일리스트",
+  "order": 4,
+  "typeDetail": "공인 민간자격 (1급, 2급, 3급). 사범은 공인 자격이 아닙니다",
+  "summary": "반려견의 털을 다듬고 관리합니다.",
+  "issuer": "한국애견협회",
+  "registrationNumber": "2008-0630",
+  "requirements": {
+    "items": [
+      "3급: 제한 없음",
+      "2급: 3급 취득 후 6개월 이상의 실무 경력 또는 교육 훈련",
+      "1급: 2급 취득 후 1년 이상의 실무 경력 또는 교육 훈련"
+    ]
+  },
+  "official": {
+    "label": "한국애견협회 응시자격 안내 보기",
+    "url": "https://www.pskkc.or.kr/sub.php?menu_number=382"
+  },
+  "checkedAt": "2026-12-30"
+}

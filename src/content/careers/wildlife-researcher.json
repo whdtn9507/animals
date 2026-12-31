@@ -1,0 +1,14 @@
+{
+  "status": "planned",
+  "name": "야생동물 연구원",
+  "order": 5,
+  "group": "연구하는 일",
+  "summary": "야생동물이 사는 곳을 조사하고 보전과 복원 방법을 연구합니다.",
+  "field": "서식지 보전, 멸종위기종 복원",
+  "requirement": {
+    "label": "채용 조건",
+    "content": {
+      "unconfirmed": true
+    }
+  }
+}

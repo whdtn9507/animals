@@ -1,0 +1,30 @@
+---
+// 개발 준비용 임시 화면입니다. 홈을 구현할 때(T-13) 교체합니다.
+import '../styles/global.scss';
+import { loadContent } from '../lib/content';
+
+const content = await loadContent();
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>ANIMALS 2.0 개발 준비</title>
+  </head>
+  <body>
+    <main>
+      <h1>ANIMALS 2.0 개발 준비</h1>
+      <p>화면은 아직 만들지 않았습니다. 아래는 검사를 통과한 자료의 수입니다.</p>
+      <ul>
+        <li>동물 {content.animals.length}</li>
+        <li>이야기 {content.stories.length}</li>
+        <li>직업 {content.careers.length}</li>
+        <li>자격증 {content.certificates.length}</li>
+        <li>사진 {content.photos.length}</li>
+      </ul>
+    </main>
+  </body>
+</html>

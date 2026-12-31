@@ -1,0 +1,42 @@
+# ANIMALS 2.0
+
+동물 한 종에서 이야기와 돌보는 직업까지 이어서 알아보는 사이트입니다. 취업용 포트폴리오로 만드는 개인 프로젝트이며, 동물원이나 공공기관이 운영하지 않습니다.
+
+현재는 개발 준비 단계입니다. 자료의 구조와 수달 자료를 만들었고, 화면은 아직 구현하지 않았습니다.
+
+## 사용 기술
+
+Astro, TypeScript, SCSS, JSON과 Markdown
+
+## 실행
+
+Node.js 22.23.4 이상이 필요합니다.
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `npm ci` | 필요한 프로그램 설치 |
+| `npm run dev` | 개발용 화면 열기 (`http://localhost:4321/animals/`) |
+| `npm run check` | 타입 오류 검사 |
+| `npm run build` | 타입과 자료를 검사한 뒤 `dist`에 사이트 만들기 |
+| `npm run preview` | 만든 사이트 확인 |
+
+## 자료
+
+| 위치 | 내용 |
+| --- | --- |
+| `src/content/animals` | 동물 (JSON) |
+| `src/content/stories` | 이야기 (Markdown) |
+| `src/content/careers` | 직업 (JSON) |
+| `src/content/certificates` | 자격증 (JSON) |
+| `src/content/photos` | 사진의 촬영자, 이용 조건, 대체 텍스트, 종 검수 기록 (JSON) |
+| `src/content.config.ts` | 자료의 형식 |
+| `src/lib/content.ts` | 연결 검사와 관련 콘텐츠 찾기 |
+
+- 파일 이름이 주소가 됩니다. `animals/otter.json`은 `/animals/otter/`에서 씁니다.
+- 확인한 값은 `{ "value": "5~14kg" }`, 확인하지 못한 값은 `{ "unconfirmed": true, "reason": "..." }`으로 적습니다. 빈칸이면 빌드가 멈춥니다.
+- 동물과 직업의 연결은 동물 파일에, 이야기와의 연결은 이야기 파일에만 적습니다. 반대쪽 연결은 자동으로 찾습니다.
+- 이야기와 직업의 `status`는 준비 중이면 `planned`, 공개하면 `published`입니다. 이야기에는 공개 전 원고를 뜻하는 `draft`도 있습니다.
+
+## 사진
+
+`src/assets/animals/otter`의 사진은 CC BY 2.0으로 이용하며 크기를 줄이고 일부를 잘랐습니다. 촬영자는 Tomasz Baranowski, Peter Trimming, Charlie Marshall이고, 사진별 출처는 `src/content/photos`에 있습니다.
