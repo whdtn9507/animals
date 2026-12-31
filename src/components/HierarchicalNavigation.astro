@@ -1,0 +1,123 @@
+---
+interface Props {
+  label: string;
+  groups: { id: string; label: string; items: { id: string; label: string }[] }[];
+}
+const { label, groups } = Astro.props;
+---
+
+<nav class="hierarchical-nav" aria-label={label} data-hierarchical-nav>
+  <h2>{label}</h2>
+  {groups.map(({ id, label, items }, index) => (
+    <details name="certificate-navigation" open={index === 0}>
+      <summary>
+        <span>{label}</span>
+        <span aria-hidden="true" class="hierarchical-nav__show">펼치기</span>
+        <span aria-hidden="true" class="hierarchical-nav__hide">접기</span>
+      </summary>
+      <ul>
+        <li><a href={'#' + id} aria-label={label + ' 유형 안내'}>유형 안내</a></li>
+        {items.map(({ id, label }) => <li><a href={'#' + id} data-certificate-link>{label}</a></li>)}
+      </ul>
+    </details>
+  ))}
+</nav>
+
+<style>
+  h2 {
+    margin-block-end: 8px;
+    font-size: 1rem;
+  }
+
+  details {
+    border-block-start: 1px solid var(--line);
+
+    &:last-child {
+      border-block-end: 1px solid var(--line);
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-block-size: 48px;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary :not(:first-child) {
+    color: var(--moss);
+    font-size: 0.875rem;
+  }
+
+  :is(details[open] .hierarchical-nav__show, details:not([open]) .hierarchical-nav__hide) {
+    display: none;
+  }
+
+  ul {
+    margin-block-end: 8px;
+    margin-inline-start: 8px;
+    padding-inline-start: 14px;
+    border-inline-start: 1px solid var(--line);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-block-size: 48px;
+    padding-inline-end: 4px;
+    color: var(--moss);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  :is(a, summary):hover {
+    color: var(--forest);
+    text-decoration: underline;
+  }
+
+  a[aria-current='location'] {
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  :is(a, summary):focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+</style>
+
+<script>
+  for (const navigation of document.querySelectorAll<HTMLElement>('[data-hierarchical-nav]')) {
+    const links = [...navigation.querySelectorAll<HTMLAnchorElement>('a')];
+
+    function reflectLocation() {
+      navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      const match = links.find((link) => link.hash === window.location.hash);
+      if (!match) return;
+
+      const group = match.closest('details');
+      if (group) group.open = true;
+      if (match.hasAttribute('data-certificate-link')) match.setAttribute('aria-current', 'location');
+    }
+
+    reflectLocation();
+    window.addEventListener('hashchange', reflectLocation);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) reflectLocation();
+    });
+  }
+</script>

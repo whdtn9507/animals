@@ -103,11 +103,6 @@
   min-width: 0;
   margin-bottom: clamp(30px, 5vw, 64px);
 
-  h2 {
-    margin-bottom: 6px;
-    font-size: 0.9375rem;
-  }
-
   @include from-1024 {
     position: sticky;
     top: 24px;

@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Action from './Action.astro';
 import Photo from './Photo.astro';
-import UnderlineNav from './UnderlineNav.astro';
+import TableOfContents from './TableOfContents.astro';
 import { photoOf, pick, storiesOfAnimal, type loadContent } from '../lib/content';
 import { factText, josa, link } from '../lib/text';
 import '../styles/animal-detail.scss';
@@ -91,8 +91,7 @@ const sections = [
 
   <div class="species-wrap species-reading">
     <div class="species-toc">
-      <h2>이 페이지의 내용</h2>
-      <UnderlineNav stacked label="이 페이지의 내용" sections={sections.map(({ id, title }) => ({ id, label: title }))} />
+      <TableOfContents label="이 페이지의 내용" sections={sections.map(({ id, title }) => ({ id, label: title }))} />
     </div>
 
     <div class="species-chapters">

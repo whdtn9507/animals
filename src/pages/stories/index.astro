@@ -1,7 +1,7 @@
 ---
 import Action from '../../components/Action.astro';
 import Photo from '../../components/Photo.astro';
-import UnderlineNav from '../../components/UnderlineNav.astro';
+import CategoryFilterButtons from '../../components/CategoryFilterButtons.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
 import '../../styles/story-list.scss';
@@ -64,7 +64,7 @@ const notActual = '자료 사진이며, 이야기 속 수달이 아닙니다.';
     <div class="stories__index">
       <h2>주제별 이야기</h2>
       <div class="stories__topics">
-        <UnderlineNav
+        <CategoryFilterButtons
           label="이야기 주제"
           filters={[{ value: '', label: '전체' }, ...topics.map((topic) => ({ value: topic, label: topic }))]}
         />
