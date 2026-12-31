@@ -39,7 +39,7 @@ const tables = [
     id: 'body',
     icon: 'mammal',
     title: '신체 특징',
-    rows: [['꼬리', facts.tailLength], ['수명', facts.lifespan], ['분류', facts.taxonomy]],
+    rows: [['꼬리', facts.tailLength], ['털', facts.fur], ['수명', facts.lifespan], ['분류', facts.taxonomy]],
   },
   {
     id: 'food',
@@ -51,7 +51,7 @@ const tables = [
     id: 'place',
     icon: 'pin',
     title: '사는 곳',
-    rows: [['환경', facts.habitat], ['보금자리', facts.shelter]],
+    rows: [['환경', facts.habitat], ['보금자리', facts.shelter], ['국내 분포', facts.koreaRange]],
   },
 ] as const;
 
@@ -69,7 +69,7 @@ const sections = [
 ].filter((section) => section !== false && section !== undefined);
 ---
 
-<BaseLayout title={name} menu="animals" scale="brand" description={`${name}(${scientificName}). ${summary}`}>
+<BaseLayout title={name} menu="animals" scale="brand" description={`${name}(${scientificName}). ${summary}`} photo={photoOf(content, photos.main)}>
   <Breadcrumb slot="before-main" parents={[{ name: '동물', path: 'animals/' }]} current={name} />
 
   <div class="wrap">
@@ -134,6 +134,7 @@ const sections = [
             <dl>
               <div><dt>국내</dt><dd>{factText(conservation.korea)}</dd></div>
               <div><dt>국제</dt><dd>{international}</dd></div>
+              <div><dt>위협</dt><dd>{factText(conservation.threats)}</dd></div>
             </dl>
           </div>
         </div>

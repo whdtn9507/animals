@@ -67,10 +67,12 @@ const animals = defineCollection({
       taxonomy: fact,
       bodyLength: fact,
       tailLength: fact,
+      fur: fact,
       weight: fact,
       lifespan: fact,
       habitat: fact,
       shelter: fact,
+      koreaRange: fact,
       diet: fact,
       activity: fact,
       social: fact,
@@ -82,6 +84,7 @@ const animals = defineCollection({
       korea: fact,
       international: fact,
       assessedAt: fact,
+      threats: fact,
     }),
     behaviors: z
       .array(z.strictObject({ title: text, text, photo: reference('photos') }))

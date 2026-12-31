@@ -1,8 +1,10 @@
 ---
 import '../styles/global.scss';
-import { Font } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { Font, getImage } from 'astro:assets';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader, { type Menu } from '../components/SiteHeader.astro';
+import { loadContent, photoOf } from '../lib/content';
 
 interface Props {
   title?: string;
@@ -11,11 +13,18 @@ interface Props {
   /** 홈과 동물 상세는 큰 글자(brand), 목록과 정보 화면은 작은 글자(info)를 씁니다. */
   scale?: 'brand' | 'info';
   noindex?: boolean;
+  /** 주소를 공유할 때 보이는 사진. 없으면 홈의 첫 사진을 씁니다. */
+  photo?: CollectionEntry<'photos'>;
 }
 
-const { title, description, menu, scale = 'info', noindex = false } = Astro.props;
+const { title, description, menu, scale = 'info', noindex = false, photo } = Astro.props;
 const fullTitle = title ? `${title} | ANIMALS` : 'ANIMALS | 우리가 몰랐던 동물의 세계';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const sharePhoto = photo ?? photoOf(await loadContent(), { id: 'otter-swimming' });
+const shareImage = await getImage({
+  src: sharePhoto.data.file, width: 1200, height: 630, fit: 'cover', position: 'attention', format: 'jpg', quality: 75,
+});
 ---
 
 <!doctype html>
@@ -26,6 +35,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ANIMALS" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(shareImage.src, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={sharePhoto.data.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
     <Font cssVariable="--font-sans" />
     <Font cssVariable="--font-serif" />
