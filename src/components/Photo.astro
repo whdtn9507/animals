@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  photo: CollectionEntry<'photos'>;
+  /** 화면에서 차지하는 너비. 브라우저가 알맞은 크기의 파일을 고릅니다. */
+  sizes: string;
+  /** 첫 화면에 바로 보이는 사진 */
+  priority?: boolean;
+  detailed?: boolean;
+  class?: string;
+}
+
+const { photo, sizes, priority = false, detailed = false, class: className } = Astro.props;
+const { file, alt, description, focus } = photo.data;
+const widths = [400, 700, 1000, 1400, 1920].filter((width) => width < file.width).concat(file.width);
+---
+
+<Image
+  src={file}
+  alt={detailed && description ? description : alt}
+  widths={widths}
+  sizes={sizes}
+  quality={72}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  class={className}
+  style={`--focus: ${focus}`}
+/>

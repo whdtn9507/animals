@@ -1,0 +1,119 @@
+---
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import SearchForm from '../../components/SearchForm.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+// 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
+import '../../styles/animal-list.scss';
+import { ANIMAL_CATEGORIES, CATEGORY_KEYS } from '../../lib/categories';
+import { loadContent, photoOf } from '../../lib/content';
+import { animalNames, josa, link } from '../../lib/text';
+
+const content = await loadContent();
+const { animals } = content;
+const open = animalNames(animals.map((animal) => animal.data.name));
+---
+
+<BaseLayout
+  title="동물 찾아보기"
+  menu="animals"
+  description="이름이나 분류로 동물을 찾아봅니다. 공공기관 자료로 확인을 마친 동물만 싣습니다."
+>
+  <section class="list-top">
+    <div class="wrap">
+      <h1>동물 찾아보기</h1>
+      <p>이름으로 찾거나 분류를 골라 보세요. 확인을 마친 동물만 보여 줍니다.</p>
+      <SearchForm large />
+      <div class="filter">
+        <h2 id="filter-title">분류로 좁히기</h2>
+        <ul class="categories" aria-labelledby="filter-title">
+          {ANIMAL_CATEGORIES.map((category) => {
+            const count = animals.filter((animal) => animal.data.category === category).length;
+            return (
+              <li>
+                <button
+                  type="button"
+                  class="category"
+                  aria-pressed="false"
+                  data-category={CATEGORY_KEYS[category]}
+                  data-name={category}
+                  data-count={count}
+                >
+                  <Icon name={CATEGORY_KEYS[category]} class="category__icon" />
+                  <span class="category__text">
+                    <span class="category__name">{category}</span>
+                    <span class="small">{count > 0 ? `${count}종` : '준비 중'}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="results">
+    <div class="wrap">
+      <h2 id="results-title" tabindex="-1">동물 목록</h2>
+      <div class="results__bar">
+        <p>
+          <span role="status"><strong id="count">{animals.length}종</strong> <span id="condition" class="muted">전체 분류</span></span>{' '}
+          <span id="order" class="muted">· 가나다순</span>
+        </p>
+        <button type="button" id="reset" class="results__reset" data-reset hidden>조건 모두 지우기</button>
+      </div>
+
+      <ul id="cards" class="cards">
+        {animals.map((animal) => {
+          const { name, englishName, scientificName, category, family, summary, photos } = animal.data;
+          return (
+            <li
+              class="card"
+              data-card
+              data-category={CATEGORY_KEYS[category]}
+              data-search={[name, englishName, scientificName].join('\n').toLowerCase()}
+            >
+              <Photo
+                photo={photoOf(content, photos.main)}
+                sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 600px) 48vw, 100vw"
+                priority
+                class="card__photo"
+              />
+              <p class="meta">{category} · {family}</p>
+              <h3><a href={link(`animals/${animal.id}/`)}>{name}</a></h3>
+              <p class="small muted"><i lang="la">{scientificName}</i></p>
+              <p class="card__summary">{summary}</p>
+              <span class="card__more" aria-hidden="true">자세히 보기</span>
+            </li>
+          );
+        })}
+        <li class:list={['box', 'cards__more', animals.length === 1 && 'cards__more--wide']}>
+          <h3>다른 동물은 준비하고 있습니다</h3>
+          <p>공공기관 자료로 크기와 먹이, 사는 곳을 확인한 동물부터 한 종씩 더합니다.</p>
+          <a class="text-link" href={link('about/')}>정보를 확인하는 기준 보기</a>
+        </li>
+      </ul>
+
+      <div id="soon" class="box results__message" hidden>
+        <h3 id="soon-title"></h3>
+        <p>자료를 확인한 뒤 공개합니다. 지금은 {josa(open, '을', '를')} 볼 수 있습니다.</p>
+        <button type="button" class="btn" data-reset>공개한 동물 보기</button>
+      </div>
+
+      <div id="none" class="box results__message" hidden>
+        <h3>맞는 동물이 없습니다</h3>
+        <p><span id="none-condition"></span> 조건으로 찾은 결과가 없습니다.</p>
+        <ul class="bullets">
+          <li>이름을 줄여서 다시 찾아보세요.</li>
+          <li>고른 분류가 있으면 지워 보세요.</li>
+        </ul>
+        <button type="button" class="btn" data-reset>조건 모두 지우기</button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../scripts/animal-list';
+</script>

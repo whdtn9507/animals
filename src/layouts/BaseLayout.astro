@@ -1,0 +1,49 @@
+---
+import '../styles/global.scss';
+import { Font } from 'astro:assets';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader, { type Menu } from '../components/SiteHeader.astro';
+
+interface Props {
+  title?: string;
+  description: string;
+  menu?: Menu;
+  /** 홈과 동물 상세는 큰 글자(brand), 목록과 정보 화면은 작은 글자(info)를 씁니다. */
+  scale?: 'brand' | 'info';
+  noindex?: boolean;
+}
+
+const { title, description, menu, scale = 'info', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ANIMALS` : 'ANIMALS | 우리가 몰랐던 동물의 세계';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="data:," />
+    <Font cssVariable="--font-sans" />
+    <Font cssVariable="--font-serif" />
+    <noscript>
+      <style is:inline>
+        .site-header__menu[hidden] { display: block; }
+        .site-header__menu-button { display: none; }
+        @media (min-width: 768px) { .site-header__menu[hidden] { display: none; } }
+      </style>
+    </noscript>
+  </head>
+  <body class={`is-${scale}`}>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <SiteHeader current={menu} />
+    <slot name="before-main" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

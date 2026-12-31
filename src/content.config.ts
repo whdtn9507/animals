@@ -17,7 +17,8 @@ const source = z.strictObject({ title: text, url, covers: text, checkedAt: date 
 // 확인한 값과 미확인을 구분합니다. 값을 빈칸으로 두면 빌드가 멈춥니다.
 const fact = z.union([
   z.strictObject({ value: text }),
-  z.strictObject({ unconfirmed: z.literal(true), reason: text.optional() }),
+  // label은 화면에 '미확인' 대신 보여줄 말, reason은 작업자를 위한 기록입니다.
+  z.strictObject({ unconfirmed: z.literal(true), label: text.optional(), reason: text.optional() }),
 ]);
 
 const row = z.strictObject({ label: text, text });
@@ -31,6 +32,10 @@ const photos = defineCollection({
     z.strictObject({
       file: image(),
       alt: text,
+      // 상세 화면의 첫 사진에 쓰는 자세한 설명
+      description: text.optional(),
+      // 사진을 자를 때 남길 위치 (가로 세로)
+      focus: z.string().regex(/^\d{1,3}% \d{1,3}%$/),
       title: text,
       author: text,
       sourceUrl: url,

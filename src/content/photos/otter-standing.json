@@ -1,6 +1,8 @@
 {
   "file": "../../assets/animals/otter/standing.jpg",
   "alt": "풀밭에 앞발을 딛고 선 수달",
+  "description": "풀밭에 앞발을 딛고 선 수달. 등은 짙은 갈색이고 목과 가슴은 밝은 회색이다.",
+  "focus": "45% 38%",
   "title": "Straight out of water",
   "author": "Tomasz Baranowski",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Straight_out_of_water_(39717745855).jpg",

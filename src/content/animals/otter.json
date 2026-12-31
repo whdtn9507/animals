@@ -44,6 +44,7 @@
     },
     "social": {
       "unconfirmed": true,
+      "label": "출처마다 달라 미확인",
       "reason": "출처마다 다름"
     },
     "gestation": {

@@ -1,0 +1,21 @@
+---
+import { link } from '../lib/text';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** 동물 목록에서는 입력 칸을 더 크게 보여줍니다. */
+  large?: boolean;
+}
+
+const { large = false } = Astro.props;
+---
+
+<form class:list={['search-form', large && 'search-form--large']} role="search" action={link('animals/')}>
+  <label for="q">동물 이름이나 학명</label>
+  {!large && <p id="q-help" class="small muted">예: 수달, otter, <i lang="la">Lutra lutra</i></p>}
+  <div class="search-form__row">
+    <input id="q" name="q" type="search" autocomplete="off" aria-describedby="q-help" />
+    <button class="btn" type="submit">{large && <Icon name="search" />}검색</button>
+  </div>
+  {large && <p id="q-help" class="small muted">예: 수달, otter, <i lang="la">Lutra lutra</i></p>}
+</form>

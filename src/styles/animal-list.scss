@@ -1,0 +1,215 @@
+@use 'media' as *;
+
+.list-top {
+  padding-top: clamp(1.5rem, 1.3rem + 0.8vw, 2.25rem);
+
+  h1 + p {
+    max-width: 44rem;
+    margin-top: 8px;
+  }
+}
+
+.search-form--large {
+  max-width: var(--read);
+  margin-top: 20px;
+
+  .search-form__row {
+    flex-wrap: nowrap;
+  }
+
+  input {
+    min-height: 52px;
+    border: 2px solid var(--forest);
+  }
+
+  .btn {
+    min-height: 52px;
+    padding: 8px 20px;
+  }
+
+  .icon {
+    margin-right: 6px;
+  }
+}
+
+.filter {
+  margin-top: 28px;
+
+  h2 {
+    font-size: var(--fs-h3);
+  }
+
+  .categories {
+    gap: 8px;
+    margin-top: 12px;
+
+    @include from-1024 {
+      grid-template-columns: repeat(auto-fit, minmax(max(9rem, calc((100% - 41px) / 6)), 1fr));
+    }
+  }
+
+  .category {
+    min-height: 100px;
+    padding: 10px 4px;
+    line-height: 1.6;
+
+    &__icon {
+      width: 1.875rem;
+      height: 1.875rem;
+      margin-bottom: 4px;
+    }
+
+    @include from-1024 {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 12px;
+      min-height: 76px;
+      padding: 10px 12px;
+      text-align: left;
+
+      &__icon {
+        width: 2.25rem;
+        height: 2.25rem;
+        margin: 0;
+      }
+
+      &__name {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+.results {
+  padding: var(--section) 0;
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 24px;
+    min-height: 44px;
+    margin-top: 4px;
+  }
+
+  &__reset {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+    cursor: pointer;
+  }
+
+  &__message {
+    max-width: var(--read);
+    margin-top: 12px;
+
+    p {
+      margin: 6px 0 16px;
+    }
+
+    ul {
+      margin: -8px 0 16px;
+    }
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px var(--gap);
+
+  @include from-600 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from-1024 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__more {
+    align-self: start;
+
+    p {
+      margin-top: 6px;
+    }
+
+    // 동물이 한 종일 때만 남는 두 칸을 채웁니다.
+    @include from-1024 {
+      &--wide {
+        grid-column: span 2;
+      }
+    }
+  }
+}
+
+// 제목만 링크로 읽히고, 누르는 영역은 카드 전체입니다.
+.card {
+  position: relative;
+  min-width: 0;
+
+  &__photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    object-position: var(--focus);
+  }
+
+  .meta {
+    margin-top: 12px;
+  }
+
+  h3 {
+    margin-top: 2px;
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+
+      &::after {
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        content: '';
+      }
+
+      &:focus-visible {
+        outline: 0;
+        box-shadow: none;
+
+        &::after {
+          @include focus-ring;
+        }
+      }
+    }
+  }
+
+  &__summary {
+    margin-top: 4px;
+  }
+
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
+  &:hover {
+    h3 a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .card__more {
+      text-decoration-thickness: 2px;
+    }
+  }
+}

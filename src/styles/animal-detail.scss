@@ -1,0 +1,491 @@
+@use 'media' as *;
+
+.breadcrumb {
+  padding-top: 8px;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    font-size: var(--fs-small);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 44px;
+  }
+}
+
+/* ---------- 첫 화면 ---------- */
+.profile {
+  overflow: hidden;
+  margin-top: 4px;
+  border-radius: 12px;
+  background: var(--night);
+  color: #fff;
+
+  &__photo {
+    position: relative;
+
+    img {
+      aspect-ratio: 350 / 220;
+      object-position: var(--focus);
+    }
+
+    &::after {
+      position: absolute;
+      right: 0;
+      bottom: -2px;
+      left: 0;
+      height: 80px;
+      background: linear-gradient(180deg, rgb(24 32 27 / 0), var(--night) calc(100% - 6px));
+      content: '';
+    }
+  }
+
+  &__text {
+    padding: 4px 20px 24px;
+  }
+
+  &__category {
+    display: inline-block;
+    padding: 3px 12px;
+    border: 1px solid #6f8a7c;
+    border-radius: 14px;
+    background: var(--forest);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  h1 {
+    margin-top: 8px;
+    font-size: clamp(2rem, 1.625rem + 2.3vw, 3.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  &__names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+
+  .lead {
+    margin-top: 10px;
+  }
+
+  @include from-600 {
+    &__photo img {
+      aspect-ratio: 16 / 8;
+    }
+  }
+
+  @include from-1024 {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    min-height: 420px;
+
+    &__photo {
+      order: 2;
+
+      img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        aspect-ratio: auto;
+      }
+
+      &::after {
+        top: 0;
+        right: auto;
+        bottom: 0;
+        left: -2px;
+        width: 168px;
+        height: auto;
+        background: linear-gradient(270deg, rgb(24 32 27 / 0), var(--night) calc(100% - 6px));
+      }
+    }
+
+    &__text {
+      align-self: center;
+      padding: 40px 24px 40px 48px;
+    }
+
+    h1 {
+      margin-top: 12px;
+    }
+  }
+}
+
+/* ---------- 목차와 본문 ---------- */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--gap);
+  padding-top: 16px;
+  padding-bottom: var(--section);
+
+  @include from-1024 {
+    grid-template-columns: columns(3) minmax(0, 1fr);
+    padding-top: 40px;
+  }
+
+  h2 + p {
+    margin-top: 8px;
+  }
+}
+
+// 휴대폰에서는 바로 보이는 이동 링크, PC에서는 따라오는 목차가 됩니다.
+.contents {
+  margin-bottom: 32px;
+
+  h2 {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid #7c897f;
+    border-radius: 22px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--tint);
+      text-decoration: underline;
+    }
+  }
+
+  @include from-1024 {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    margin-bottom: 0;
+
+    h2 {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      font-size: 1rem;
+      white-space: normal;
+    }
+
+    ul {
+      display: block;
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
+    }
+
+    a {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      font-size: inherit;
+      font-weight: 400;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+
+      &:hover {
+        background: none;
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+}
+
+.with-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  &__icon {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    margin-top: 0.08em;
+    color: var(--forest);
+  }
+}
+
+/* ---------- 한눈에 보기 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.25rem, 40%)), 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin-top: 16px;
+  border-radius: 8px;
+  background: #c9d6c5;
+
+  > div {
+    padding: 16px 4px;
+    background: var(--tint);
+    text-align: center;
+  }
+
+  dt {
+    color: var(--label);
+  }
+
+  dd {
+    overflow-wrap: normal;
+  }
+
+  &__icon {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0 auto 4px;
+    color: var(--forest);
+  }
+
+  // 네 칸으로 놓되, 글자를 크게 키우면 칸 수를 줄여 숫자가 넘치지 않게 합니다.
+  @include from-600 {
+    grid-template-columns: repeat(auto-fit, minmax(max(8.25rem, calc((100% - 3px) / 4)), 1fr));
+  }
+
+  @include from-1024 {
+    > div {
+      padding: 24px 8px;
+    }
+
+    &__icon {
+      width: 2rem;
+      height: 2rem;
+      margin-bottom: 6px;
+    }
+  }
+}
+
+.stats-note {
+  margin-top: 12px;
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px var(--gap);
+  align-items: start;
+  margin-top: 32px;
+
+  @include from-600 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from-1024 {
+    row-gap: 40px;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+
+    @include from-1024 {
+      font-size: var(--fs-h3);
+    }
+  }
+
+  .spec {
+    margin-top: 16px;
+  }
+}
+
+.protection {
+  dl {
+    display: grid;
+    margin-top: 12px;
+
+    div {
+      display: grid;
+      grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding: 5px 0;
+    }
+  }
+
+  dt {
+    padding: 1px 12px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--forest);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+}
+
+/* ---------- 행동과 습성, 서식지 ---------- */
+.behaviors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px var(--gap);
+  margin-top: 20px;
+
+  img {
+    aspect-ratio: 350 / 210;
+    object-position: var(--focus);
+  }
+
+  h3 {
+    margin-top: 14px;
+  }
+
+  p {
+    margin-top: 4px;
+  }
+
+  @include from-600 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include from-1024 {
+    img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+}
+
+.habitat {
+  > p {
+    max-width: var(--read);
+  }
+
+  &__photo {
+    aspect-ratio: 350 / 220;
+    margin-top: 20px;
+    object-position: var(--focus);
+
+    @include from-600 {
+      aspect-ratio: 16 / 8;
+    }
+
+    @include from-1024 {
+      aspect-ratio: 894 / 400;
+    }
+  }
+
+  > h3 {
+    margin-top: 32px;
+  }
+}
+
+.survey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px var(--gap);
+  align-items: start;
+  margin-top: 8px;
+
+  @include from-600 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from-1024 {
+    column-gap: 48px;
+  }
+
+  .stat + p {
+    margin-top: 4px;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 5px 0;
+  }
+}
+
+/* ---------- 함께 사는 방법, 이야기와 직업 ---------- */
+.guide {
+  margin-top: 20px;
+  padding: 32px 24px;
+  background: var(--mist);
+
+  ul {
+    max-width: var(--read);
+    margin-top: 10px;
+  }
+
+  .link-row {
+    gap: 0 28px;
+    margin-top: 10px;
+  }
+
+  @include from-1024 {
+    padding: 48px;
+  }
+}
+
+.related {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px var(--gap);
+  margin-top: 20px;
+
+  @include from-600 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from-1024 {
+    column-gap: 48px;
+  }
+
+  &__item {
+    padding: 28px 24px;
+    border: 1px solid var(--line);
+
+    &--story {
+      border: 0;
+      background: var(--forest);
+      color: #fff;
+
+      .small {
+        color: var(--soft);
+      }
+    }
+  }
+
+  h3 {
+    margin-top: 4px;
+  }
+
+  h3 + p {
+    margin-top: 8px;
+  }
+}
+
+.back {
+  margin-top: 32px;
+}
+
+@media (forced-colors: active) {
+  .profile,
+  .stats,
+  .guide,
+  .related__item {
+    border: 1px solid CanvasText;
+  }
+}

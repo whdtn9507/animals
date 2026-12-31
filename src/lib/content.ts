@@ -69,3 +69,13 @@ function findRefs(value: unknown): Ref[] {
   if (typeof item.collection === 'string' && typeof item.id === 'string') return [item as Ref];
   return Object.values(item).flatMap(findRefs);
 }
+
+/** 연결을 이미 검사했으므로 없으면 코드의 오류입니다. */
+export function pick<T extends { id: string }>(entries: T[], id: string): T {
+  const entry = entries.find((item) => item.id === id);
+  if (!entry) throw new Error(`없는 콘텐츠: ${id}`);
+  return entry;
+}
+
+export const photoOf = (content: Content, ref: { id: string }): CollectionEntry<'photos'> =>
+  pick(content.photos, ref.id);

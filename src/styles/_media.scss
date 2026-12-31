@@ -1,0 +1,29 @@
+// 화면 너비 기준. 600 미만은 휴대폰, 1024부터 PC 배치입니다.
+@mixin from-600 {
+  @media (min-width: 600px) {
+    @content;
+  }
+}
+
+@mixin from-768 {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin from-1024 {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+// 12열 격자에서 n칸의 너비
+@function columns($n) {
+  @return calc((100% - 11 * 24px) / 12 * #{$n} + #{($n - 1) * 24px});
+}
+
+@mixin focus-ring($gap: var(--forest)) {
+  outline: 3px solid var(--ochre);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px $gap;
+}

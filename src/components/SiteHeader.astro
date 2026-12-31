@@ -1,0 +1,68 @@
+---
+import { link } from '../lib/text';
+import Icon from './Icon.astro';
+
+export type Menu = 'home' | 'animals' | 'stories' | 'careers' | 'about';
+
+interface Props {
+  current?: Menu;
+}
+
+const { current } = Astro.props;
+const menus = [
+  { id: 'animals', name: '동물' },
+  { id: 'stories', name: '이야기' },
+  { id: 'careers', name: '진로' },
+  { id: 'about', name: '소개' },
+] as const;
+// 상세 화면에서는 '이 화면'이 아니라 '이 메뉴 안에 있음'을 뜻하는 true를 씁니다.
+const currentOf = (id: Menu) =>
+  current !== id ? undefined : Astro.url.pathname === link(`${id}/`) ? 'page' : 'true';
+// 홈과 동물 목록에는 검색창이 있어 같은 화면에서 이동합니다.
+const searchLink = current === 'home' || Astro.url.pathname === link('animals/') ? '#q' : link('animals/#q');
+---
+
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="logo" href={link()} aria-current={current === 'home' ? 'page' : undefined}>ANIMALS</a>
+    <div class="site-header__tools">
+      <nav class="site-header__nav" aria-label="주 메뉴">
+        {menus.map(({ id, name }) => (
+          <a href={link(`${id}/`)} aria-current={currentOf(id)}>{name}</a>
+        ))}
+      </nav>
+      <a class="site-header__search" href={searchLink}><Icon name="search" />검색</a>
+      <button type="button" class="site-header__menu-button" aria-expanded="false" aria-controls="menu">메뉴</button>
+    </div>
+  </div>
+  <nav id="menu" class="site-header__menu wrap" aria-label="주 메뉴" hidden>
+    {menus.map(({ id, name }) => (
+      <a href={link(`${id}/`)} aria-current={currentOf(id)}>{name}</a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.site-header__menu-button');
+  const menu = document.querySelector<HTMLElement>('#menu');
+
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? '닫기' : '메뉴';
+    };
+
+    button.addEventListener('click', () => setOpen(menu.hidden !== false));
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || menu.hidden) return;
+      setOpen(false);
+      button.focus();
+    });
+    // 뒤로 가기로 돌아왔을 때 메뉴가 열려 있지 않게 합니다.
+    window.addEventListener('pageshow', () => setOpen(false));
+  }
+</script>
