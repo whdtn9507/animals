@@ -1,7 +1,7 @@
 ---
 import Action from '../../components/Action.astro';
 import Photo from '../../components/Photo.astro';
-import UnderlineNav from '../../components/UnderlineNav.astro';
+import UnderlineTabs from '../../components/UnderlineTabs.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 // 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
 import '../../styles/career-list.scss';
@@ -13,7 +13,16 @@ const content = await loadContent();
 const { careers, certificates } = content;
 const featuredCareer = careers.find(({ data }) => data.status === 'published');
 
-const groups = CAREER_GROUPS.map((name) => ({
+const groupValues = {
+  '돌보는 일': 'care',
+  '치료하는 일': 'treatment',
+  '연구하는 일': 'research',
+} satisfies Record<(typeof CAREER_GROUPS)[number], string>;
+
+const groups = CAREER_GROUPS.map((name, index) => ({
+  value: groupValues[name],
+  headingId: `group-${index + 1}`,
+  panelId: `career-panel-${groupValues[name]}`,
   name,
   items: careers.filter((career) => career.data.group === name),
 })).filter((group) => group.items.length > 0);
@@ -41,69 +50,70 @@ function requirementOf({ data }: (typeof careers)[number]) {
       </div>
 
       <div class="career-intro__navigation">
-        <UnderlineNav
+        <UnderlineTabs
           label="직업 분류"
-          sections={groups.map(({ name }, index) => ({ id: `group-${index + 1}`, label: name }))}
+          queryKey="group"
+          tabs={groups.map(({ name, value, panelId }) => ({ value, label: name, panelId }))}
         />
       </div>
     </div>
   </header>
 
-  {featuredCareer?.data.status === 'published' && (
-    <section class="sub-wrap career-field" aria-labelledby="career-field-title">
-      <figure>
-        <Photo
-          photo={photoOf(content, featuredCareer.data.highlight.photo)}
-          sizes="(min-width: 1440px) 700px, (min-width: 768px) 53vw, calc(100vw - 40px)"
-          priority
-        />
-        <figcaption>{featuredCareer.data.highlight.caption}</figcaption>
-      </figure>
-      <div>
-        <p class="career-field__label">현장에서 하는 일</p>
-        <h2 id="career-field-title">{featuredCareer.data.name}</h2>
-        <p>{featuredCareer.data.summary}</p>
-        <Action variant="secondary" href={link(`careers/${featuredCareer.id}/`)}>{featuredCareer.data.name} 업무와 준비 과정 보기</Action>
-      </div>
-    </section>
-  )}
-
   <div class="sub-wrap">
     <div class="career-groups">
-      {groups.map(({ name, items }, index) => (
-        <section class="career-group" aria-labelledby={`group-${index + 1}`}>
-          <div>
-            <h2 id={`group-${index + 1}`} tabindex="-1">{name}</h2>
-            <p>{CAREER_GROUP_TEXT[name]}</p>
-          </div>
-          <ul class="career-group__list">
-            {items.map((career) => {
-              const { data, id } = career;
-              const isOpen = data.status === 'published';
-              const requirement = requirementOf(career);
-              return (
-                <li id={id} class="career">
-                  <div class="career__text">
-                    <h3>{isOpen ? <a href={link(`careers/${id}/`)}>{data.name}</a> : data.name}</h3>
-                    <p>{data.summary}</p>
-                  </div>
-                  <dl class="career__meta">
-                    <div><dt class="definition">관련 분야</dt><dd>{data.field}</dd></div>
-                    <div>
-                      <dt class="definition">{data.requirement.label}</dt>
-                      <dd>
-                        {requirement.certificate && (
-                          <a href={link(`certificates/#${requirement.certificate.id}`)}>{requirement.certificate.data.name}</a>
-                        )}{requirement.text}
-                      </dd>
+      {groups.map(({ name, items, headingId, panelId }) => (
+        <div class="career-panel" id={panelId}>
+          <section class="career-group" aria-labelledby={headingId}>
+            <div>
+              <h2 id={headingId} tabindex="-1">{name}</h2>
+              <p>{CAREER_GROUP_TEXT[name]}</p>
+            </div>
+            <ul class="career-group__list">
+              {items.map((career) => {
+                const { data, id } = career;
+                const isOpen = data.status === 'published';
+                const requirement = requirementOf(career);
+                return (
+                  <li id={id} class="career">
+                    <div class="career__text">
+                      <h3>{isOpen ? <a href={link(`careers/${id}/`)}>{data.name}</a> : data.name}</h3>
+                      <p>{data.summary}</p>
                     </div>
-                  </dl>
-                  {!isOpen && <p class="career__status">자세한 내용 준비 중</p>}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+                    <dl class="career__meta">
+                      <div><dt class="definition">관련 분야</dt><dd>{data.field}</dd></div>
+                      <div>
+                        <dt class="definition">{data.requirement.label}</dt>
+                        <dd>
+                          {requirement.certificate && (
+                            <a href={link(`certificates/#${requirement.certificate.id}`)}>{requirement.certificate.data.name}</a>
+                          )}{requirement.text}
+                        </dd>
+                      </div>
+                    </dl>
+                    {!isOpen && <p class="career__status">자세한 내용 준비 중</p>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          {featuredCareer?.data.status === 'published' && featuredCareer.data.group === name && (
+            <section class="career-field" aria-labelledby="career-field-title">
+              <figure>
+                <Photo
+                  photo={photoOf(content, featuredCareer.data.highlight.photo)}
+                  sizes="(min-width: 1440px) 700px, (min-width: 768px) 53vw, calc(100vw - 40px)"
+                />
+                <figcaption>{featuredCareer.data.highlight.caption}</figcaption>
+              </figure>
+              <div>
+                <p class="career-field__label">현장에서 하는 일</p>
+                <h2 id="career-field-title">{featuredCareer.data.name}</h2>
+                <p>{featuredCareer.data.summary}</p>
+                <Action variant="secondary" href={link(`careers/${featuredCareer.id}/`)}>{featuredCareer.data.name} 업무와 준비 과정 보기</Action>
+              </div>
+            </section>
+          )}
+        </div>
       ))}
     </div>
   </div>

@@ -1,0 +1,188 @@
+---
+interface Props {
+  label: string;
+  queryKey: string;
+  tabs: { value: string; label: string; panelId: string }[];
+}
+const { label, queryKey, tabs } = Astro.props;
+---
+
+<div class="underline-tabs" role="tablist" aria-label={label} data-underline-tabs={queryKey} hidden>
+  {tabs.map(({ value, label, panelId }, index) => (
+    <button
+      type="button"
+      class="underline-tabs__item"
+      id={panelId + '-tab'}
+      role="tab"
+      aria-selected={index === 0}
+      aria-controls={panelId}
+      tabindex={index === 0 ? 0 : -1}
+      data-tab={value}
+    >
+      {label}
+    </button>
+  ))}
+</div>
+
+<style lang="scss">
+  .underline-tabs {
+    min-inline-size: 0;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .underline-tabs:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0 clamp(8px, 2vw, 24px);
+  }
+
+  .underline-tabs__item {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 48px;
+    max-inline-size: 100%;
+    padding: 6px 8px;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--moss);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--forest-hover);
+      background: rgb(35 69 54 / 0.06);
+    }
+
+    &:active {
+      background: rgb(35 69 54 / 0.11);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: -4px;
+      box-shadow: none;
+    }
+
+    &[aria-selected='true'] {
+      border-block-end-color: var(--forest);
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    @media (forced-colors: active) {
+      &[aria-selected='true'] {
+        border-block-end-color: Highlight;
+      }
+    }
+  }
+</style>
+
+<script>
+
+  for (const list of document.querySelectorAll<HTMLElement>('[data-underline-tabs]')) {
+    const entries = [...list.querySelectorAll<HTMLButtonElement>('button[data-tab]')].flatMap((tab) => {
+      const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+      return panel ? [{ tab, panel }] : [];
+    });
+    if (!entries.length) continue;
+
+    const stateKey = list.dataset.underlineTabs!;
+    let selected = entries[0];
+
+    function setTabStop(entry: typeof selected) {
+      for (const { tab } of entries) tab.tabIndex = tab === entry.tab ? 0 : -1;
+    }
+
+    function show(entry: typeof selected, animate = false) {
+      const focusWasInPanel = selected.panel.contains(document.activeElement);
+      const changed = entry !== selected;
+      selected = entry;
+
+      for (const { tab, panel } of entries) {
+        const active = tab === entry.tab;
+        tab.setAttribute('aria-selected', String(active));
+        panel.hidden = !active;
+        panel.toggleAttribute('data-tab-entering', active && changed && animate);
+      }
+      setTabStop(entry);
+      if (changed && focusWasInPanel) entry.tab.focus({ preventScroll: true });
+    }
+
+    function getFragment(url: URL) {
+      // 기존 외부 링크는 직업 항목이나 분야 제목의 ID를 사용합니다.
+      try {
+        const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        const entry = target && entries.find(({ panel }) => panel.contains(target));
+        return entry && target ? { entry, target } : undefined;
+      } catch {
+        return undefined;
+      }
+    }
+
+    function restore() {
+      const url = new URL(window.location.href);
+      const fragment = getFragment(url);
+      const query = entries.find(({ tab }) => tab.dataset.tab === url.searchParams.get(stateKey));
+      show(fragment?.entry ?? query ?? entries[0]);
+      fragment?.target.scrollIntoView();
+    }
+
+    for (const { tab, panel } of entries) {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+    }
+
+    list.addEventListener('click', (event) => {
+      const entry = entries.find(({ tab }) => tab.contains(event.target as Node));
+      if (!entry) return;
+      if (entry === selected) {
+        setTabStop(entry);
+        return;
+      }
+
+      const url = new URL(window.location.href);
+      if (entry === entries[0]) url.searchParams.delete(stateKey);
+      else url.searchParams.set(stateKey, entry.tab.dataset.tab!);
+      if (getFragment(url)) url.hash = '';
+      history.pushState(history.state, '', url);
+
+      show(entry, true);
+    });
+
+    list.addEventListener('keydown', (event) => {
+      const index = entries.findIndex(({ tab }) => tab === event.target);
+      if (index < 0) return;
+
+      const last = entries.length - 1;
+      const moves: Record<string, number> = {
+        ArrowRight: index === last ? 0 : index + 1,
+        ArrowLeft: index === 0 ? last : index - 1,
+        Home: 0,
+        End: last,
+      };
+      const next = moves[event.key];
+      if (typeof next !== 'number') return;
+
+      event.preventDefault();
+      setTabStop(entries[next]);
+      entries[next].tab.focus({ preventScroll: true });
+    });
+
+    list.addEventListener('focusout', (event) => {
+      if (!list.contains(event.relatedTarget as Node | null)) setTabStop(selected);
+    });
+
+    restore();
+    list.hidden = false;
+    window.addEventListener('popstate', restore);
+    window.addEventListener('hashchange', restore);
+  }
+</script>
