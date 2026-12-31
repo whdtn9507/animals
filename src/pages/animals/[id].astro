@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import Icon from '../../components/Icon.astro';
 import Photo from '../../components/Photo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -69,17 +70,7 @@ const sections = [
 ---
 
 <BaseLayout title={name} menu="animals" scale="brand" description={`${name}(${scientificName}). ${summary}`}>
-  <div class="wrap" slot="before-main">
-    <nav class="breadcrumb" aria-label="현재 위치">
-      <ol>
-        <li><a href={link()}>홈</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href={link('animals/')}>동물</a></li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page">{name}</li>
-      </ol>
-    </nav>
-  </div>
+  <Breadcrumb slot="before-main" parents={[{ name: '동물', path: 'animals/' }]} current={name} />
 
   <div class="wrap">
     <section class="profile">

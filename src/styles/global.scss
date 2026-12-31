@@ -225,6 +225,10 @@ a {
   gap: 6px;
   padding-left: 1.2em;
   list-style: disc;
+
+  .is-info & {
+    padding-left: 1.35em;
+  }
 }
 
 /* ---------- 버튼과 링크 ---------- */
@@ -651,6 +655,177 @@ a {
 
   tr + tr > * {
     border-top: 1px solid var(--rule);
+  }
+}
+
+// 정보 화면의 표는 이름 칸을 더 옅게 하고 글자의 아랫줄을 맞춥니다.
+.is-info .spec {
+  th,
+  td {
+    vertical-align: baseline;
+  }
+
+  th {
+    padding-right: 8px;
+    background: #f1f4ef;
+
+    @include from-600 {
+      padding-right: 12px;
+    }
+
+    @include from-1024 {
+      width: 28%;
+    }
+  }
+
+  td a {
+    padding: 4px 0;
+  }
+
+  td p + ul {
+    margin-top: 4px;
+  }
+
+  .bullets {
+    padding-left: 1.15em;
+  }
+}
+
+/* ---------- 화면 제목과 현재 위치 ---------- */
+.page-top {
+  padding-top: clamp(1.5rem, 1.3rem + 0.8vw, 2.25rem);
+
+  .breadcrumb + main > & {
+    padding-top: 4px;
+  }
+
+  h1 + p {
+    max-width: 44rem;
+    margin-top: 8px;
+  }
+}
+
+.breadcrumb {
+  padding-top: 8px;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    font-size: var(--fs-small);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 44px;
+  }
+}
+
+/* ---------- 카드 ---------- */
+// 제목만 링크로 읽히고, 누르는 영역은 카드 전체입니다.
+.card {
+  position: relative;
+  min-width: 0;
+
+  &__photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    object-position: var(--focus);
+  }
+
+  .meta {
+    margin-top: 12px;
+  }
+
+  h3 {
+    margin-top: 2px;
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+
+      &::after {
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        content: '';
+      }
+
+      &:focus-visible {
+        outline: 0;
+        box-shadow: none;
+
+        &::after {
+          @include focus-ring;
+        }
+      }
+    }
+  }
+
+  &__summary {
+    margin-top: 4px;
+  }
+
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
+  &:hover {
+    h3 a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .card__more {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+/* ---------- 여러 화면에서 쓰는 구역 ---------- */
+.band {
+  margin-top: var(--section);
+  padding: var(--section) 0;
+  background: var(--mist);
+
+  h2 + p {
+    max-width: var(--read);
+    margin-top: 8px;
+  }
+
+  .btn {
+    margin-top: 20px;
+  }
+}
+
+.definition {
+  color: var(--label);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1.95;
+}
+
+.refs {
+  display: grid;
+  gap: 10px;
+
+  a {
+    display: inline-block;
+    padding: 2px 0;
+  }
+
+  span {
+    display: block;
   }
 }
 

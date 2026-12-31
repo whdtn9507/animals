@@ -1,14 +1,5 @@
 @use 'media' as *;
 
-.list-top {
-  padding-top: clamp(1.5rem, 1.3rem + 0.8vw, 2.25rem);
-
-  h1 + p {
-    max-width: 44rem;
-    margin-top: 8px;
-  }
-}
-
 .search-form--large {
   max-width: var(--read);
   margin-top: 20px;
@@ -144,72 +135,6 @@
       &--wide {
         grid-column: span 2;
       }
-    }
-  }
-}
-
-// 제목만 링크로 읽히고, 누르는 영역은 카드 전체입니다.
-.card {
-  position: relative;
-  min-width: 0;
-
-  &__photo {
-    aspect-ratio: 4 / 3;
-    border-radius: 8px;
-    object-position: var(--focus);
-  }
-
-  .meta {
-    margin-top: 12px;
-  }
-
-  h3 {
-    margin-top: 2px;
-
-    a {
-      color: var(--ink);
-      text-decoration: none;
-
-      &::after {
-        position: absolute;
-        inset: 0;
-        border-radius: 8px;
-        content: '';
-      }
-
-      &:focus-visible {
-        outline: 0;
-        box-shadow: none;
-
-        &::after {
-          @include focus-ring;
-        }
-      }
-    }
-  }
-
-  &__summary {
-    margin-top: 4px;
-  }
-
-  &__more {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--forest);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.28em;
-  }
-
-  &:hover {
-    h3 a {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
-
-    .card__more {
-      text-decoration-thickness: 2px;
     }
   }
 }

@@ -1,0 +1,190 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+// 공통 스타일(BaseLayout) 다음에 불러와야 화면별 스타일이 적용됩니다.
+import '../../styles/career-detail.scss';
+import { animalsOfCareer, loadContent, photoOf, pick, storiesOfCareer } from '../../lib/content';
+import { careerIcon } from '../../lib/icons';
+import { factText, link } from '../../lib/text';
+
+export const getStaticPaths = (async () => {
+  const { careers } = await loadContent();
+  return careers.filter(({ data }) => data.status === 'published').map(({ id }) => ({ params: { id } }));
+}) satisfies GetStaticPaths;
+
+const content = await loadContent();
+const { id, data } = pick(content.careers, Astro.params.id);
+if (data.status !== 'published') throw new Error(`상세 내용이 없는 직업: ${id}`);
+
+const animals = animalsOfCareer(content, id);
+const stories = storiesOfCareer(content, id).filter((story) => story.data.status === 'published');
+
+const summary = [
+  { label: '일하는 곳', text: data.workplace },
+  { label: '관련 학과', text: data.majors },
+  { label: data.requirement.label, text: factText(data.requirement.content).replace(/\.$/, '') },
+];
+const sections = [
+  { id: 'work', title: '하는 일' },
+  { id: 'skill', title: '필요한 역량' },
+  { id: 'ready', title: '준비 과정과 관련 학과' },
+  { id: 'certificate', title: '관련 자격증' },
+  { id: 'field', title: '취업 분야와 근무 환경' },
+  { id: 'animal', title: '관련 동물' },
+  ...(stories.length > 0 ? [{ id: 'story', title: '관련 이야기' }] : []),
+  { id: 'reference', title: '참고 자료' },
+];
+---
+
+<BaseLayout title={data.name} menu="careers" description={`${data.name}: ${data.summary}`}>
+  <Breadcrumb slot="before-main" parents={[{ name: '진로', path: 'careers/' }]} current={data.name} />
+
+  <section class="page-top">
+    <div class="wrap">
+      <div class="job-title">
+        <Icon name={careerIcon(id)} class="job-title__icon" />
+        <h1>{data.name}</h1>
+        <p class="lead">{data.lead}</p>
+      </div>
+      <dl class="job-summary">
+        {summary.map(({ label, text }) => <div><dt class="definition">{label}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap job-detail">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title" class="toc__title">이 페이지의 내용</h2>
+      <button type="button" class="toc__button" aria-expanded="false" aria-controls="toc-list">
+        <span>이 페이지의 내용</span><span class="toc__state" aria-hidden="true">펼치기</span>
+      </button>
+      <ul id="toc-list" class="toc__list">
+        {sections.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="job-body">
+      <section id="work">
+        <h2>하는 일</h2>
+        <ul class="duties">
+          {data.duties.map(({ label, text }) => <li><b>{label}</b>{text}</li>)}
+        </ul>
+
+        <h3>{data.dayExample.title}</h3>
+        <p class="read">{data.dayExample.intro}</p>
+        <ol class="timeline" style={`--rows: ${Math.ceil(data.dayExample.items.length / 2)}`}>
+          {data.dayExample.items.map(({ time, text }) => (
+            <li><time datetime={time}>{time}</time><span>{text}</span></li>
+          ))}
+        </ol>
+
+        <div class="job-highlight">
+          <Photo
+            photo={photoOf(content, data.highlight.photo)}
+            sizes="(min-width: 1280px) 363px, (min-width: 1024px) 30vw, (min-width: 600px) 40vw, 100vw"
+          />
+          <div>
+            <h3>{data.highlight.title}</h3>
+            <p>{data.highlight.text}</p>
+            <p class="small muted job-highlight__caption">{data.highlight.caption}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="skill">
+        <h2>필요한 역량</h2>
+        <ul class="bullets">{data.skills.map((skill) => <li>{skill}</li>)}</ul>
+        <p class="small muted note">{data.skillsNote}</p>
+      </section>
+
+      <section id="ready">
+        <h2>준비 과정과 관련 학과</h2>
+        <p class="read">{data.preparationIntro}</p>
+
+        <h3 id="preparation">일반적인 준비 방법</h3>
+        <table class="spec" aria-labelledby="preparation">
+          <tbody>
+            {data.preparation.map(({ label, text }) => <tr><th scope="row">{label}</th><td>{text}</td></tr>)}
+          </tbody>
+        </table>
+
+        <h3 id="hiring">실제 채용 조건의 예</h3>
+        <p class="read">{data.hiringExample.intro}</p>
+        <table class="spec spaced" aria-labelledby="hiring">
+          <tbody>
+            {data.hiringExample.rows.map(({ label, text }) => <tr><th scope="row">{label}</th><td>{text}</td></tr>)}
+          </tbody>
+        </table>
+        {data.hiringExample.note && <p class="small muted note">{data.hiringExample.note}</p>}
+      </section>
+
+      <section id="certificate">
+        <h2>관련 자격증</h2>
+        <p class="read"><strong>{data.staffing.emphasis}</strong> {data.staffing.intro}</p>
+        <ul class="bullets spaced">{data.staffing.items.map((item) => <li>{item}</li>)}</ul>
+        <a class="text-link job-body__more" href={link('certificates/')}>자격증 {content.certificates.length}가지 보기</a>
+      </section>
+
+      <section id="field">
+        <h2 id="field-title">취업 분야와 근무 환경</h2>
+        <p class="read">{data.conditions.intro}</p>
+        <table class="spec spaced" aria-labelledby="field-title">
+          <tbody>
+            {data.conditions.rows.map(({ label, content: fact }) => (
+              <tr><th scope="row">{label}</th><td>{factText(fact)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section id="animal">
+        <h2>관련 동물</h2>
+        <ul class="job-animals">
+          {animals.map((animal) => (
+            <li class="card job-animal">
+              <Photo photo={photoOf(content, animal.data.photos.main)} sizes="(min-width: 600px) 186px, 40vw" />
+              <div>
+                <h3><a href={link(`animals/${animal.id}/`)}>{animal.data.name}</a></h3>
+                <p>크기와 먹이, 사는 곳을 봅니다.</p>
+                <span class="card__more" aria-hidden="true">자세히 보기</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {stories.length > 0 && (
+        <section id="story">
+          <h2>관련 이야기</h2>
+          <ul class="refs">
+            {stories.map((story) => (
+              <li><a href={link(`stories/${story.id}/`)}>{story.data.title}</a><span class="small muted">{story.data.teaser}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="reference">
+        <h2>참고 자료</h2>
+        <ul class="refs">
+          {data.sources.map(({ title, url, covers, checkedAt }) => (
+            <li><a href={url}>{title}</a><span class="small muted">{covers}. {checkedAt} 확인</span></li>
+          ))}
+        </ul>
+        <a class="btn job-body__back" href={link('careers/')}>직업 목록으로 돌아가기</a>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.toc__button');
+  button?.addEventListener('click', () => {
+    const isOpen = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(isOpen));
+    button.querySelector('.toc__state')!.textContent = isOpen ? '접기' : '펼치기';
+  });
+</script>

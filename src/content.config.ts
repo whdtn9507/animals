@@ -103,6 +103,8 @@ const animals = defineCollection({
 
 const storyBase = z.strictObject({
   title: text,
+  // 현재 위치에 쓰는 짧은 제목
+  shortTitle: text.optional(),
   teaser: text,
   topic: z.enum(STORY_TOPICS),
   photo: reference('photos'),
@@ -159,7 +161,7 @@ const careers = defineCollection({
       preparationIntro: text,
       preparation: z.array(row).min(1),
       hiringExample: rowTable,
-      staffing: z.strictObject({ intro: text, items: z.array(text).min(1) }),
+      staffing: z.strictObject({ emphasis: text, intro: text, items: z.array(text).min(1) }),
       conditions: z.strictObject({
         intro: text,
         rows: z.array(z.strictObject({ label: text, content: fact })).min(1),

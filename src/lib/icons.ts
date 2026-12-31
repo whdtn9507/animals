@@ -10,6 +10,8 @@ export const icons = {
   zookeeper: '<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.7 11.2a1.5 1.5 0 0 1-1.5 1.3H7.2a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M5 9a7 6.5 0 0 1 14 0"/></g><path fill="currentColor" d="M7.6 15.2c1.1-1.7 2.5-2.5 4-2.5 1.3 0 2.3.6 3.1 1.6l1.7-1.3v4.4l-1.7-1.3c-.8 1-1.8 1.6-3.1 1.6-1.5 0-2.9-.8-4-2.5z"/>',
   'veterinary-nurse': '<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C5.5 16.2 2.8 12.8 2.8 9A5 5 0 0 1 12 6.3 5 5 0 0 1 21.2 9c0 3.8-2.7 7.2-9.2 11.5z"/><path d="M12 9.5v6M9 12.5h6"/></g>',
   aquarist: '<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5c1.6-1.3 3.2-1.3 4.8 0s3.2 1.3 4.8 0 3.2-1.3 4.8 0 3 1.3 4.6 0"/></g><path fill="currentColor" d="M6.8 14.5c1.2-1.9 2.8-2.8 4.5-2.8 1.5 0 2.7.7 3.6 1.8l2.3-1.6v5.2l-2.3-1.6c-.9 1.1-2.1 1.8-3.6 1.8-1.7 0-3.3-.9-4.5-2.8z"/>',
+  veterinarian: '<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3H4v5.5a5 5 0 0 0 10 0V3h-1.5"/><path d="M9 13.5V16a5 5 0 0 0 10 0v-2.5"/><circle cx="19" cy="11" r="2.5"/></g>',
+  'wildlife-researcher': '<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="16" r="4"/><circle cx="17.5" cy="16" r="4"/><path d="M10.5 15.5c1-.7 2-.7 3 0M3 14l2.5-8.5A1.5 1.5 0 0 1 7 4.5h1.5A1.5 1.5 0 0 1 10 6v8M21 14l-2.5-8.5A1.5 1.5 0 0 0 17 4.5h-1.5A1.5 1.5 0 0 0 14 6v8"/></g>',
   leaf: '<path fill="currentColor" d="M21 3C10 3 4 7.5 4 14c0 1.5.4 2.8 1 3.9L3 21l1.5 1 2.2-2.9C8 19.7 9.4 20 11 20 18 20 21 13 21 3z"/><path fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" d="M7 17.5C9.5 13.5 12.5 11 16.5 8.5"/>',
   ruler: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16 16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/></g>',
   scale: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 3h8M12 3v4M8 15a4 4 0 0 1 8 0M12 15l1.5-2"/></g>',
@@ -20,3 +22,9 @@ export const icons = {
 } as const;
 
 export type IconName = keyof typeof icons;
+
+/** 직업의 그림은 직업 파일의 이름과 같습니다. */
+export function careerIcon(id: string): IconName {
+  if (!(id in icons)) throw new Error(`직업의 그림이 없음: ${id}`);
+  return id as IconName;
+}

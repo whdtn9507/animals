@@ -1,0 +1,193 @@
+@use 'media' as *;
+
+.story-title {
+  h1 {
+    margin-top: 4px;
+  }
+
+  .lead {
+    max-width: var(--read);
+    margin-top: 8px;
+  }
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+  margin-top: 14px;
+  font-size: var(--fs-small);
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+
+  dt {
+    color: var(--moss);
+  }
+
+  dd {
+    font-weight: 700;
+  }
+}
+
+// 휴대폰에서는 본문, 이어지는 동물과 직업, 참고 자료 순서로 읽습니다.
+// PC에서는 이어지는 동물과 직업을 오른쪽에 둡니다.
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section) var(--gap);
+  padding-top: 20px;
+  padding-bottom: var(--section);
+
+  figure {
+    margin: 0;
+
+    img {
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      object-position: var(--focus);
+    }
+  }
+
+  figcaption {
+    margin-top: 8px;
+  }
+
+  &__main,
+  &__end {
+    min-width: 0;
+    max-width: 45rem;
+  }
+
+  &__end {
+    h3 {
+      margin-top: 20px;
+    }
+
+    h2 + *,
+    h3 + * {
+      margin-top: 8px;
+    }
+
+    .credit a {
+      display: inline-block;
+      padding: 3px 0;
+    }
+
+    .btn {
+      margin-top: 24px;
+    }
+  }
+
+  &__related {
+    h2 {
+      font-size: var(--fs-h3);
+    }
+
+    ul {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px var(--gap);
+      margin-top: 14px;
+    }
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+
+      > div {
+        flex: 1 1 8rem;
+        min-width: 0;
+      }
+    }
+
+    img,
+    &-icon {
+      flex: none;
+      width: 5.5rem;
+      height: 5.5rem;
+      border-radius: 8px;
+      object-position: var(--focus);
+    }
+
+    h3 a {
+      display: inline-block;
+      margin: -9px 0;
+      padding: 9px 0;
+    }
+  }
+
+  &__related-icon {
+    padding: 1.25rem;
+    background: var(--tint);
+    color: var(--forest);
+  }
+
+  @include from-600 {
+    &__related ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @include from-1024 {
+    grid-template-columns: minmax(0, min(45rem, 66%)) minmax(0, 1fr);
+    column-gap: calc((100% - 11 * 24px) / 12 + 24px);
+
+    &__related {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+
+      ul {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    &__end {
+      grid-column: 1;
+    }
+  }
+}
+
+.key-points {
+  margin-top: 28px;
+
+  h2 {
+    font-size: var(--fs-h3);
+  }
+
+  .bullets {
+    margin-top: 8px;
+  }
+
+  &__draft {
+    margin-top: 14px;
+    color: var(--label);
+    font-size: var(--fs-small);
+    line-height: 1.65;
+  }
+}
+
+.prose {
+  line-height: 1.75;
+
+  h2 {
+    margin-top: 40px;
+  }
+
+  h2 + p {
+    margin-top: 10px;
+  }
+
+  p + p {
+    margin-top: 16px;
+  }
+
+  @include from-1024 {
+    font-size: 1.0625rem;
+  }
+}

@@ -1,0 +1,94 @@
+@use 'media' as *;
+
+.career-groups {
+  display: grid;
+  gap: var(--section);
+  padding-top: 32px;
+}
+
+.career-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px var(--gap);
+
+  h2 + p {
+    margin-top: 4px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px var(--gap);
+
+    @include from-600 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @include from-1024 {
+    grid-template-columns: columns(3) minmax(0, 1fr);
+  }
+}
+
+.career {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 10px 16px;
+  scroll-margin-top: 24px;
+
+  &__icon {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: var(--tint);
+    color: var(--forest);
+  }
+
+  &__text {
+    flex: 1 1 9rem;
+    min-width: 0;
+  }
+
+  h3 {
+    margin-top: 0;
+  }
+
+  dl {
+    display: grid;
+    gap: 4px;
+    margin-top: 10px;
+
+    div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 12px;
+    }
+
+    a {
+      display: inline-block;
+      padding: 2px 0;
+    }
+  }
+
+  dt {
+    flex: 0 0 5.5rem;
+  }
+
+  dd {
+    flex: 1 1 5.5rem;
+    min-width: 0;
+  }
+
+  &__status {
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  .card__more {
+    margin-top: 2px;
+  }
+}

@@ -1,0 +1,25 @@
+---
+import { link } from '../lib/text';
+
+interface Props {
+  /** 홈과 이 화면 사이에 있는 화면 */
+  parents: { name: string; path: string }[];
+  current: string;
+}
+
+const { parents, current } = Astro.props;
+---
+
+<nav class="wrap breadcrumb" aria-label="현재 위치">
+  <ol>
+    <li><a href={link()}>홈</a></li>
+    {parents.map(({ name, path }) => (
+      <>
+        <li aria-hidden="true">/</li>
+        <li><a href={link(path)}>{name}</a></li>
+      </>
+    ))}
+    <li aria-hidden="true">/</li>
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>

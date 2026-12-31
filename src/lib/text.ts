@@ -18,3 +18,13 @@ export function animalNames(names: string[]): string {
 
 /** 사이트 안의 주소를 만듭니다. GitHub Pages에서는 앞에 저장소 이름이 붙습니다. */
 export const link = (path = ''): string => import.meta.env.BASE_URL + path;
+
+/** '2026-12-30' → '2026년 12월 30일' */
+export const koreanDate = (date: string): string => {
+  const [year, month, day] = date.split('-').map(Number);
+  return `${year}년 ${month}월 ${day}일`;
+};
+
+/** 수를 우리말로 바꿉니다. 예: 5 → '다섯'. 열보다 크면 숫자 그대로 씁니다. */
+export const countWord = (count: number): string =>
+  ['한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][count - 1] ?? String(count);

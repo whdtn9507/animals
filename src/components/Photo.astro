@@ -9,17 +9,20 @@ interface Props {
   /** 첫 화면에 바로 보이는 사진 */
   priority?: boolean;
   detailed?: boolean;
+  /** 바로 옆의 글자가 같은 내용을 알려 줄 때 */
+  decorative?: boolean;
   class?: string;
 }
 
-const { photo, sizes, priority = false, detailed = false, class: className } = Astro.props;
+const { photo, sizes, priority = false, detailed = false, decorative = false, class: className } = Astro.props;
 const { file, alt, description, focus } = photo.data;
 const widths = [400, 700, 1000, 1400, 1920].filter((width) => width < file.width).concat(file.width);
+const altText = decorative ? '' : detailed && description ? description : alt;
 ---
 
 <Image
   src={file}
-  alt={detailed && description ? description : alt}
+  alt={altText}
   widths={widths}
   sizes={sizes}
   quality={72}

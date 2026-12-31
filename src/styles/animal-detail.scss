@@ -1,25 +1,5 @@
 @use 'media' as *;
 
-.breadcrumb {
-  padding-top: 8px;
-
-  ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 8px;
-    font-size: var(--fs-small);
-  }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 24px;
-    min-height: 44px;
-  }
-}
-
 /* ---------- 첫 화면 ---------- */
 .profile {
   overflow: hidden;
