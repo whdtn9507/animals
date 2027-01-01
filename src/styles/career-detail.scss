@@ -284,6 +284,11 @@
 }
 
 .job-animal {
+  h3 a {
+    display: inline-block;
+    min-height: 24px;
+  }
+
   display: grid;
   grid-template-columns: minmax(6rem, 2fr) minmax(0, 3fr);
   align-items: center;

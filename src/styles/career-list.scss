@@ -144,18 +144,14 @@
     object-position: var(--focus);
   }
 
-  figcaption,
-  &__label {
+  figcaption {
+    margin-top: 6px;
     color: var(--moss);
     font-size: 0.875rem;
   }
 
-  figcaption {
-    margin-top: 6px;
-  }
-
   h2 {
-    margin-block: 4px 6px;
+    margin-block-end: 12px;
     font-size: clamp(1.45rem, 1.05rem + 1.5vw, 2.6rem);
   }
 

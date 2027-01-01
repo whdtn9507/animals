@@ -84,6 +84,13 @@
     border-radius: 0;
     text-align: start;
 
+    // 고르지 않은 칸에는 바탕색을 넣지 않아, 고른 칸만 눈에 띕니다.
+    &:not([aria-pressed='true']) {
+      --action-muted: transparent;
+
+      background: transparent;
+    }
+
     &[aria-pressed='true'] {
       border-bottom-color: var(--forest);
     }

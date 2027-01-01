@@ -83,10 +83,9 @@
 }
 
 .wild-display {
-  font-family: var(--font-editorial), var(--font-sans);
-  font-weight: 500;
-  letter-spacing: -0.055em;
-  line-height: 1.13;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
 }
 
 .wild-hero {
@@ -115,7 +114,7 @@
 
   &::before {
     z-index: -1;
-    background: linear-gradient(0deg, #101712 23%, rgb(16 23 18 / 0.96) 28%, rgb(16 23 18 / 0.62) 44%, transparent 75%);
+    background: linear-gradient(0deg, #101712 23%, rgb(16 23 18 / 0.96) 28%, rgb(16 23 18 / 0.72) 46%, transparent 78%);
     content: '';
   }
 
@@ -131,12 +130,14 @@
   }
 
   h1 {
-    font-size: clamp(3.9rem, 3rem + 7vw, 9.5rem);
+    // 한 줄로 낮춰 수달의 얼굴을 가리지 않습니다.
+    font-size: clamp(2.5rem, 13.5vw, 5.25rem);
   }
 
   &__copy p {
     max-width: 34ch;
     margin-block: 16px 22px;
+    text-wrap: balance;
   }
 
   .action--primary {
@@ -172,11 +173,17 @@
 
     &__photo {
       height: 100%;
-      object-position: 50% 66%;
+      object-position: 50% 100%;
+    }
+
+    h1 {
+      font-size: clamp(4.25rem, 6.4vw, 7rem);
     }
 
     &::before {
-      background: linear-gradient(22deg, #101712 3%, rgb(16 23 18 / 0.85) 24%, rgb(16 23 18 / 0.3) 49%, transparent 72%);
+      background:
+        linear-gradient(22deg, #101712 3%, rgb(16 23 18 / 0.85) 24%, rgb(16 23 18 / 0.3) 49%, transparent 72%),
+        linear-gradient(0deg, rgb(16 23 18 / 0.5) 30%, transparent 56%);
     }
   }
 
@@ -552,6 +559,8 @@
 }
 
 .wild-footer {
+  // 큰 글자의 줄 높이 때문에 아래로 생기던 빈 띠를 막습니다.
+  overflow: clip;
   padding-block: clamp(3.25rem, 7vw, 7rem) 20px;
   background: var(--field-deep);
   color: var(--pale);

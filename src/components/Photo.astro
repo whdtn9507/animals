@@ -1,11 +1,13 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   photo: CollectionEntry<'photos'>;
   /** 화면에서 차지하는 너비. 브라우저가 알맞은 크기의 파일을 고릅니다. */
   sizes: string;
+  /** 너비 599px까지 세로 사진을 쓸 때, 파일을 고르는 기준 너비 */
+  portraitSizes?: string;
   /** 첫 화면에 바로 보이는 사진 */
   priority?: boolean;
   detailed?: boolean;
@@ -14,20 +16,28 @@ interface Props {
   class?: string;
 }
 
-const { photo, sizes, priority = false, detailed = false, decorative = false, class: className } = Astro.props;
-const { file, alt, description, focus } = photo.data;
+const { photo, sizes, portraitSizes, priority = false, detailed = false, decorative = false, class: className } = Astro.props;
+const { file, portrait, alt, description, focus } = photo.data;
 const widths = [400, 700, 800, 1000, 1400, 1920].filter((width) => width < file.width).concat(file.width);
 const altText = decorative ? '' : detailed && description ? description : alt;
+const tall =
+  portrait && portraitSizes
+    ? await getImage({ src: portrait, widths: [500, 720, portrait.width], sizes: portraitSizes, quality: 64 })
+    : undefined;
+const Wrapper = tall ? 'picture' : Fragment;
 ---
 
-<Image
-  src={file}
-  alt={altText}
-  widths={widths}
-  sizes={sizes}
-  quality={72}
-  loading={priority ? 'eager' : 'lazy'}
-  fetchpriority={priority ? 'high' : 'auto'}
-  class={className}
-  style={`--focus: ${focus}`}
-/>
+<Wrapper>
+  {tall && <source media="(max-width: 599px)" srcset={tall.srcSet.attribute} sizes={portraitSizes} />}
+  <Image
+    src={file}
+    alt={altText}
+    widths={widths}
+    sizes={sizes}
+    quality={72}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    class={className}
+    style={`--focus: ${focus}`}
+  />
+</Wrapper>

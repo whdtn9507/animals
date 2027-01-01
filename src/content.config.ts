@@ -31,6 +31,8 @@ const photos = defineCollection({
   schema: ({ image }) =>
     z.strictObject({
       file: image(),
+      // 좁은 화면을 채울 때 쓰는 세로 사진. 가로 사진보다 용량이 작습니다.
+      portrait: image().optional(),
       alt: text,
       // 상세 화면의 첫 사진에 쓰는 자세한 설명
       description: text.optional(),

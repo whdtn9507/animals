@@ -32,10 +32,10 @@ const fieldFacts = [
 
 <BaseLayout menu="home" scale="brand" editorial description="동물의 생태와 이야기, 동물을 돌보는 직업과 자격증을 한곳에서 알아봅니다.">
   <section class="wild-hero" aria-labelledby="home-title">
-    <Photo photo={photoOf(content, photos.hero ?? photos.main)} sizes="(max-width: 599px) 1000px, (max-width: 899px) 1400px, 100vw" priority class="wild-hero__photo" />
+    <Photo photo={photoOf(content, photos.hero ?? photos.main)} sizes="(max-width: 899px) 1400px, 100vw" portraitSizes="360px" priority class="wild-hero__photo" />
     <div class="wild-wrap wild-hero__inner">
       <div class="wild-hero__copy">
-        <h1 id="home-title" class="wild-display">야생을<br />가까이</h1>
+        <h1 id="home-title" class="wild-display">야생을 가까이</h1>
         <p>동물이 살아가는 곳과 그들을 돌보는 사람들의 이야기.</p>
         <Action href="#explore">동물 도감 탐색</Action>
       </div>

@@ -53,7 +53,7 @@ Node.js 22.23.4 이상이 필요합니다.
 | `src/scripts` | 동물 검색과 분류, 찾던 조건 유지 |
 
 - 검색어와 분류는 주소에 남습니다. 예: `/animals/animals/?q=otter&category=mammal`
-- 글꼴은 빌드할 때 Google Fonts에서 내려받아 사이트와 함께 배포합니다. 빌드에는 인터넷 연결이 필요합니다. 용량을 줄이려고 `src`에 쓰인 글자만 담습니다.
+- 글꼴은 Pretendard 1.3.9(SIL OFL 1.1)를 나누어 `src/assets/fonts/pretendard`에 두었습니다. 사이트에 적힌 글자는 첫 파일에 있고, 나머지 한글은 그 글자가 화면에 나올 때만 받습니다. 글을 많이 바꿨다면 `scripts/subset-font.mjs`에 적힌 방법으로 다시 나눕니다. 사이트 이름(ANIMALS)만 Noto Serif KR을 쓰며, 빌드할 때 Google Fonts에서 내려받으므로 인터넷 연결이 필요합니다.
 
 ## 사진
 

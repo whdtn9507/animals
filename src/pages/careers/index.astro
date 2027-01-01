@@ -7,7 +7,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/career-list.scss';
 import { CAREER_GROUPS, CAREER_GROUP_TEXT } from '../../lib/categories';
 import { loadContent, photoOf, pick } from '../../lib/content';
-import { countWord, factText, link } from '../../lib/text';
+import { countWord, factText, josa, link } from '../../lib/text';
 
 const content = await loadContent();
 const { careers, certificates } = content;
@@ -106,9 +106,8 @@ function requirementOf({ data }: (typeof careers)[number]) {
                 <figcaption>{featuredCareer.data.highlight.caption}</figcaption>
               </figure>
               <div>
-                <p class="career-field__label">현장에서 하는 일</p>
-                <h2 id="career-field-title">{featuredCareer.data.name}</h2>
-                <p>{featuredCareer.data.summary}</p>
+                <h2 id="career-field-title">{josa(featuredCareer.data.name, '이', '가')} 현장에서 하는 일</h2>
+                <ul class="bullets">{featuredCareer.data.duties.map(({ label }) => <li>{label}</li>)}</ul>
                 <Action variant="secondary" href={link(`careers/${featuredCareer.id}/`)}>{featuredCareer.data.name} 업무와 준비 과정 보기</Action>
               </div>
             </section>
